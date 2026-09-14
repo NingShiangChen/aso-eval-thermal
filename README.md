@@ -141,8 +141,9 @@ See `docs/VERSION-MAP.md`.
 
 ## 8. How do I cite it, and how do I obtain unpublished research materials?
 
-Cite the software with `CITATION.cff` (GitHub's *Cite this repository*); the
-manuscript citation will be added on publication. Backends: biometeo — Chen (2023),
+Cite the software with `CITATION.cff` (GitHub's *Cite this repository*). Release
+v0.2.9 is archived on Zenodo: DOI 10.5281/zenodo.22745955 (all versions:
+10.5281/zenodo.22745954). The manuscript citation will be added on publication. Backends: biometeo — Chen (2023),
 *Scientific Reports*, 10.1038/s41598-023-47388-y; pythermalcomfort — Tartarini and
 Schiavon (2020), *SoftwareX*, 10.1016/j.softx.2020.100578. Licence: Apache-2.0.
 

@@ -11,7 +11,7 @@ abstract: >-
 version: "0.2.9"
 repository-code: "https://github.com/NingShiangChen/aso-eval-thermal"
 date-released: "2026-09-14"
-# doi: added when Zenodo issues it.
+doi: "10.5281/zenodo.22745955"
 license: Apache-2.0
 keywords:
   - agentic skill orchestration
