@@ -1,0 +1,55 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below. The accompanying manuscript is listed under references and will be updated on publication."
+type: software
+title: "ASO-Eval-Thermal: Agentic Skill Orchestration - Evaluation Layer - Thermal"
+abstract: >-
+  A semantic-contract-based agent orchestration framework, demonstrated on outdoor
+  thermal comfort (mPET, PET, UTCI). Deterministic backends compute the indices; the
+  contract and seven skills govern how an LLM-based agent elicits inputs, declares
+  measurement reference conditions, validates results and reports them with
+  provenance and a decision rationale.
+version: "0.2.9"
+repository-code: "https://github.com/NingShiangChen/aso-eval-thermal"
+date-released: "2026-09-14"
+# doi: added when Zenodo issues it.
+license: Apache-2.0
+keywords:
+  - agentic skill orchestration
+  - semantic contract
+  - reproducibility
+  - outdoor thermal comfort
+  - mPET
+authors:
+  - family-names: "Chen"
+    given-names: "Ning-Shiang"
+    orcid: "https://orcid.org/0009-0000-6304-1967"
+    affiliation: "National Chung Hsing University, Taiwan"
+references:
+  - type: unpublished
+    title: "Operationalizing outdoor thermal comfort methodology for AI agents: A semantic-contract architecture and evaluation of reliability, reproducibility, and auditability"
+    authors:
+      - family-names: "Chen"
+        given-names: "Ning-Shiang"
+        orcid: "https://orcid.org/0009-0000-6304-1967"
+      - family-names: "Tsai"
+        given-names: "Kang-Ting"
+    year: 2026
+    notes: "Manuscript in preparation for submission to Building and Environment; this entry will be replaced by the journal citation on publication."
+  - type: article
+    title: "Thermal indices for human biometeorology based on Python"
+    authors:
+      - family-names: "Chen"
+        given-names: "Yung-Chang"
+    year: 2023
+    journal: "Scientific Reports"
+    doi: "10.1038/s41598-023-47388-y"
+  - type: article
+    title: "pythermalcomfort: A Python package for thermal comfort research"
+    authors:
+      - family-names: "Tartarini"
+        given-names: "Federico"
+      - family-names: "Schiavon"
+        given-names: "Stefano"
+    year: 2020
+    journal: "SoftwareX"
+    doi: "10.1016/j.softx.2020.100578"

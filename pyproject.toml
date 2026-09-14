@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aso-eval-thermal"
+version = "0.2.9"
+description = "Agentic Skill Orchestration - Evaluation Layer - Thermal: a reproducible agentic-skill framework for evaluating outdoor thermal comfort (mPET/PET/UTCI)."
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Ning-Shiang Chen" }]
+keywords = [
+    "agentic", "skill-orchestration", "thermal-comfort", "mPET",
+    "landscape-architecture", "reproducibility",
+]
+dependencies = [
+    "biometeo>=0.5.2",
+    "pythermalcomfort>=4.0.2",
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

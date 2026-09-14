@@ -1,0 +1,21 @@
+# Environment in which the manuscript analyses were run (framework v0.2.9):
+# macOS 15.6, Intel x86_64, Python 3.12.4; package list frozen from that environment on 2026-09-12.
+# Install: pip install -r requirements-lock.txt && pip install --no-deps -e .
+# biometeo 0.5.2 ships platform wheels only; where this lock does not resolve, use
+#   pip install -e ".[dev]"   and let pip choose compatible numba/llvmlite versions
+# (such an environment has not been checked against the manuscript results).
+biometeo==0.5.2
+iniconfig==2.3.0
+llvmlite==0.43.0
+numba==0.60.0
+numpy==2.0.2
+packaging==26.2
+pillow==12.3.0
+pluggy==1.6.0
+Pygments==2.20.0
+pysolar==0.13
+pytest==9.1.1
+pythermalcomfort==4.0.2
+PyYAML==6.0.3
+scipy==1.18.0
+setuptools==83.0.0
