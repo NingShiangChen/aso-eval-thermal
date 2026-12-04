@@ -12,6 +12,7 @@ abstract: >-
 version: "0.3.2"
 repository-code: "https://github.com/NingShiangChen/aso-eval-thermal"
 date-released: "2026-12-04"
+doi: "10.5281/zenodo.24815089"
 license: Apache-2.0
 keywords:
   - outdoor thermal comfort

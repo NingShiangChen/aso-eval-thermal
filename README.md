@@ -163,9 +163,8 @@ release.
 ## 7. Citing and licence
 
 Cite the materials with `CITATION.cff`.
-The releases of this repository are archived on Zenodo. The DOI
-10.5281/zenodo.22745954 stands for all of them and leads to the latest one; the
-page it opens lists the DOI of each release.
+Release 0.3.2 is archived on Zenodo: DOI 10.5281/zenodo.24815089 (all versions:
+10.5281/zenodo.22745954).
 The citation of the article will be added on publication.
 
 Calculation packages: biometeo — Chen (2023), *Scientific Reports*,

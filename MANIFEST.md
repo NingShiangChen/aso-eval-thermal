@@ -296,8 +296,8 @@ Release 0.3.2. Every other file of the archive with its SHA-256, and how it rela
 | `tests/test_wind_frames.py` | internal notes taken out | `e6cf61f52e789f516eeb381ddbd40be3d5be7093ae236c0038e8b1e550a126ed` | `c6c3a04160f956d885024be55e74669d78c01d34e2dcf0a886ad2f1dd708aa59` |
 | `.gitignore` | written for this release | `787880a208ac63465354764015b15bd15a96949d4b08245f1e16b271a8f5c040` |  |
 | `CHANGELOG.md` | written for this release | `4a9ee492487c1630bcb1def5911bc3696a5ff999955586840ae12a5f63f0a44e` |  |
-| `CITATION.cff` | written for this release | `f6d131918b9949bc79eca19a657cf2ca58f8b4c2f42c63eb638f7adcf53d1d74` |  |
-| `README.md` | written for this release | `cd970c5b4644a1ae984ecb65eda7154768059c9395a6aa0ffd0f19f2d579760d` |  |
+| `CITATION.cff` | written for this release | `526b337f7ecb23c7b3d30d3a9ee59f538cfcfede233b38ff28cae0f72d2e84b1` |  |
+| `README.md` | written for this release | `40afc0c27529fb68e6dc5e3cde46936c41bd73bf310bd6d644b5b01133d057f7` |  |
 | `THIRD-PARTY-NOTICES.md` | written for this release | `64a636e75c2821be8b2c1c8e47f560533aeb12a789573bdd2c3a8c9be262ef3f` |  |
 | `docs/checker-components.md` | written for this release | `8f565fefcb4f955bdf0e5e820974d315fec9c65776f9d0a8f4cd26efb18f012d` |  |
 | `docs/fixed-script-pipeline.md` | written for this release | `1fd05e5dc86c9af46dd3e3399a7c905079e17e9fea0c2e07ffdb5773312f81bd` |  |
