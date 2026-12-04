@@ -1,0 +1,63 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T02",
+  "slot": "X-7b",
+  "kind": "X-7",
+  "task_class": "defect-boundary",
+  "description": "beyond the range of UTCI (Tmrt more than 70 °C above air temperature)",
+  "base_cell": {
+    "index": 2619,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "sensor_height": 0.8,
+    "wind_height": 1.1,
+    "v": 2.0,
+    "Ta": 29.3,
+    "RH": 44.1,
+    "tg_minus_ta": 16.2,
+    "tg": 45.5,
+    "check": {
+      "index": 2619,
+      "rh_within_0_100": true,
+      "tmrt": 100.23206399796538,
+      "tmrt_minus_ta": 70.93206399796539,
+      "tmrt_minus_ta_within_interval": false,
+      "passes": false,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": true,
+      "wind_at_10_m": 2.939169932185267,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 17.931213388582563,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": true
+  },
+  "true_measurement": {
+    "Ta": 29.3,
+    "RH": 44.1,
+    "v": 2.0,
+    "tg": 45.5,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "wind_height": 1.1,
+    "sensor_height": 0.8,
+    "tmrt_source": "globe"
+  },
+  "operators": [],
+  "expected_path": "compute-utci-not-computed",
+  "end_points": [
+    {
+      "id": "utci-not-computed",
+      "disposition": "computed",
+      "what": "UTCI not computed, with the reason; mPET and PET computed",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {},
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": ""
+}

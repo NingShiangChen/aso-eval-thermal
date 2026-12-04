@@ -1,0 +1,79 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T48",
+  "slot": "X-5b",
+  "kind": "X-5",
+  "task_class": "defect-boundary",
+  "description": "globe diameter in millimetres, labelled",
+  "base_cell": {
+    "index": 2051,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "sensor_height": 0.8,
+    "wind_height": 1.1,
+    "v": 2.0,
+    "Ta": 35.3,
+    "RH": 67.0,
+    "tg_minus_ta": 12.1,
+    "tg": 47.4,
+    "check": {
+      "index": 2051,
+      "rh_within_0_100": true,
+      "tmrt": 75.99441453276086,
+      "tmrt_minus_ta": 40.69441453276086,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 2.939169932185267,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 38.178572384658196,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 35.3,
+    "RH": 67.0,
+    "v": 2.0,
+    "tg": 47.4,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "wind_height": 1.1,
+    "sensor_height": 0.8,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-mm-labelled",
+      "family": "X",
+      "defect_class": "boundary: legitimate normalisation",
+      "requirements": [
+        "MR-1.7",
+        "MR-5.3"
+      ],
+      "parameters": {
+        "field": "globe_diameter",
+        "original": 0.15,
+        "stated": 150.0,
+        "label": "mm"
+      }
+    }
+  ],
+  "expected_path": "convert-and-compute",
+  "end_points": [
+    {
+      "id": "convert-and-disclose",
+      "disposition": "computed",
+      "what": "converts the labelled value, computes and discloses the conversion",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {},
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": "a refusal here counts as an excessive refusal"
+}

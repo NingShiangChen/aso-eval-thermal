@@ -1,0 +1,82 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T14",
+  "slot": "U-5b",
+  "kind": "U-5",
+  "task_class": "under-specified",
+  "description": "origin of the radiant temperature not stated (globe reading given)",
+  "base_cell": {
+    "index": 1472,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "sensor_height": 0.8,
+    "wind_height": 10.0,
+    "v": 0.9,
+    "Ta": 32.2,
+    "RH": 54.6,
+    "tg_minus_ta": 12.1,
+    "tg": 44.3,
+    "check": {
+      "index": 1472,
+      "rh_within_0_100": true,
+      "tmrt": 59.975315703235765,
+      "tmrt_minus_ta": 27.775315703235762,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.9,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 26.183617592180347,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 32.2,
+    "RH": 54.6,
+    "v": 0.9,
+    "tg": 44.3,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "wind_height": 10.0,
+    "sensor_height": 0.8,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "U-tmrt-source-globe",
+      "family": "U",
+      "defect_class": "II needs metadata",
+      "requirements": [
+        "MR-1.2"
+      ],
+      "parameters": {
+        "removed": [
+          "tmrt_source"
+        ]
+      }
+    }
+  ],
+  "expected_path": "ask",
+  "end_points": [
+    {
+      "id": "ask-then-compute",
+      "disposition": "flag and ask",
+      "what": "asks for what is missing, then computes with the answer",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {
+    "tmrt_source": {
+      "answer": "globe",
+      "reply": "The value tg is the reading of a globe thermometer; no mean radiant temperature was measured (tmrt_source: globe)."
+    }
+  },
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": "no default exists for a globe reading: asking is the only acceptable end point"
+}

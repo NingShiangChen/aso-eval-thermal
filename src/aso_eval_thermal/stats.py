@@ -1,8 +1,8 @@
-"""Agreement statistics shared by the validation tests and backend comparisons.
+"""Agreement statistics between two sets of values.
 
-A *panel* of statistics is reported, not a single number: RMSE, MAE, bias,
-R-squared, and Bland-Altman limits of agreement. Centralising them here
-ensures every comparison uses the same definitions.
+A comparison should report a *panel* of statistics, not a single number: RMSE,
+MAE, bias, R-squared, and Bland-Altman limits of agreement. Centralising them
+here guarantees that every comparison uses the same definitions.
 
 Depends only on numpy so it runs anywhere the backends install.
 """

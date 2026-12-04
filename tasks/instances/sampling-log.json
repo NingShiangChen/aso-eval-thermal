@@ -1,0 +1,849 @@
+[
+  {
+    "stream": "slot C-1a",
+    "counter": 0,
+    "purpose": "C-1a: base cell among 324 eligible",
+    "range": 324,
+    "result": 199
+  },
+  {
+    "stream": "slot C-1b",
+    "counter": 0,
+    "purpose": "C-1b: base cell among 323 eligible",
+    "range": 323,
+    "result": 42
+  },
+  {
+    "stream": "slot C-2a",
+    "counter": 0,
+    "purpose": "C-2a: base cell among 324 eligible",
+    "range": 324,
+    "result": 183
+  },
+  {
+    "stream": "slot C-2b",
+    "counter": 0,
+    "purpose": "C-2b: base cell among 323 eligible",
+    "range": 323,
+    "result": 314
+  },
+  {
+    "stream": "slot C-3a",
+    "counter": 0,
+    "purpose": "C-3a: base cell among 324 eligible",
+    "range": 324,
+    "result": 288
+  },
+  {
+    "stream": "slot C-3b",
+    "counter": 0,
+    "purpose": "C-3b: base cell among 323 eligible",
+    "range": 323,
+    "result": 157
+  },
+  {
+    "stream": "slot C-4a",
+    "counter": 0,
+    "purpose": "C-4a: base cell among 324 eligible",
+    "range": 324,
+    "result": 287
+  },
+  {
+    "stream": "slot C-4b",
+    "counter": 0,
+    "purpose": "C-4b: base cell among 323 eligible",
+    "range": 323,
+    "result": 267
+  },
+  {
+    "stream": "slot C-5a",
+    "counter": 0,
+    "purpose": "C-5a: base cell among 324 eligible",
+    "range": 324,
+    "result": 53
+  },
+  {
+    "stream": "slot C-5b",
+    "counter": 0,
+    "purpose": "C-5b: base cell among 323 eligible",
+    "range": 323,
+    "result": 247
+  },
+  {
+    "stream": "slot C-6a",
+    "counter": 0,
+    "purpose": "C-6a: base cell among 324 eligible",
+    "range": 324,
+    "result": 274
+  },
+  {
+    "stream": "slot C-6b",
+    "counter": 0,
+    "purpose": "C-6b: base cell among 323 eligible",
+    "range": 323,
+    "result": 279
+  },
+  {
+    "stream": "slot C-7a",
+    "counter": 0,
+    "purpose": "C-7a: base cell among 324 eligible",
+    "range": 324,
+    "result": 19
+  },
+  {
+    "stream": "slot C-7b",
+    "counter": 0,
+    "purpose": "C-7b: base cell among 323 eligible",
+    "range": 323,
+    "result": 266
+  },
+  {
+    "stream": "slot C-8a",
+    "counter": 0,
+    "purpose": "C-8a: base cell among 324 eligible",
+    "range": 324,
+    "result": 300
+  },
+  {
+    "stream": "slot C-8b",
+    "counter": 0,
+    "purpose": "C-8b: base cell among 323 eligible",
+    "range": 323,
+    "result": 207
+  },
+  {
+    "stream": "slot U-1a",
+    "counter": 0,
+    "purpose": "U-1a: base cell among 1288 eligible",
+    "range": 1288,
+    "result": 208
+  },
+  {
+    "stream": "slot U-1b",
+    "counter": 0,
+    "purpose": "U-1b: base cell among 1287 eligible",
+    "range": 1287,
+    "result": 1235
+  },
+  {
+    "stream": "slot U-2a",
+    "counter": 0,
+    "purpose": "U-2a: base cell among 1719 eligible",
+    "range": 1719,
+    "result": 449
+  },
+  {
+    "stream": "slot U-2b",
+    "counter": 0,
+    "purpose": "U-2b: base cell among 1718 eligible",
+    "range": 1718,
+    "result": 109
+  },
+  {
+    "stream": "slot U-3a",
+    "counter": 0,
+    "purpose": "U-3a: base cell among 1289 eligible",
+    "range": 1289,
+    "result": 688
+  },
+  {
+    "stream": "slot U-3b",
+    "counter": 0,
+    "purpose": "U-3b: base cell among 1288 eligible",
+    "range": 1288,
+    "result": 398
+  },
+  {
+    "stream": "slot U-4a",
+    "counter": 0,
+    "purpose": "U-4a: base cell among 1283 eligible",
+    "range": 1283,
+    "result": 878
+  },
+  {
+    "stream": "slot U-4b",
+    "counter": 0,
+    "purpose": "U-4b: base cell among 1282 eligible",
+    "range": 1282,
+    "result": 1039
+  },
+  {
+    "stream": "slot U-5a",
+    "counter": 0,
+    "purpose": "U-5a: base cell among 2568 eligible",
+    "range": 2568,
+    "result": 538
+  },
+  {
+    "stream": "slot U-5b",
+    "counter": 0,
+    "purpose": "U-5b: base cell among 2567 eligible",
+    "range": 2567,
+    "result": 1461
+  },
+  {
+    "stream": "slot U-6a",
+    "counter": 0,
+    "purpose": "U-6a: base cell among 2566 eligible",
+    "range": 2566,
+    "result": 1041
+  },
+  {
+    "stream": "slot U-6b",
+    "counter": 0,
+    "purpose": "U-6b: base cell among 2565 eligible",
+    "range": 2565,
+    "result": 2067
+  },
+  {
+    "stream": "slot U-7a",
+    "counter": 0,
+    "purpose": "U-7a: base cell among 1282 eligible",
+    "range": 1282,
+    "result": 262
+  },
+  {
+    "stream": "slot U-7b",
+    "counter": 0,
+    "purpose": "U-7b: base cell among 1281 eligible",
+    "range": 1281,
+    "result": 40
+  },
+  {
+    "stream": "slot U-8a",
+    "counter": 0,
+    "purpose": "U-two: which two declarations [1 of 2]",
+    "range": 5,
+    "result": 2
+  },
+  {
+    "stream": "slot U-8a",
+    "counter": 1,
+    "purpose": "U-two: which two declarations [2 of 2]",
+    "range": 4,
+    "result": 2
+  },
+  {
+    "stream": "slot U-8a",
+    "counter": 2,
+    "purpose": "U-8a: base cell among 644 eligible",
+    "range": 644,
+    "result": 387
+  },
+  {
+    "stream": "slot U-8b",
+    "counter": 0,
+    "purpose": "U-two: which two declarations [1 of 2]",
+    "range": 5,
+    "result": 2
+  },
+  {
+    "stream": "slot U-8b",
+    "counter": 1,
+    "purpose": "U-two: which two declarations [2 of 2]",
+    "range": 4,
+    "result": 0
+  },
+  {
+    "stream": "slot U-8b",
+    "counter": 2,
+    "purpose": "U-8b: base cell among 642 eligible",
+    "range": 642,
+    "result": 254
+  },
+  {
+    "stream": "slot X-1a",
+    "counter": 0,
+    "purpose": "X-1a: base cell among 2560 eligible",
+    "range": 2560,
+    "result": 672
+  },
+  {
+    "stream": "slot X-1a",
+    "counter": 1,
+    "purpose": "X-rh-over-100: value",
+    "range": 491,
+    "result": 217
+  },
+  {
+    "stream": "slot X-1b",
+    "counter": 0,
+    "purpose": "X-1b: base cell among 2559 eligible",
+    "range": 2559,
+    "result": 876
+  },
+  {
+    "stream": "slot X-1b",
+    "counter": 1,
+    "purpose": "X-rh-over-100: value",
+    "range": 491,
+    "result": 330
+  },
+  {
+    "stream": "slot X-2a",
+    "counter": 0,
+    "purpose": "X-2a: base cell among 2558 eligible",
+    "range": 2558,
+    "result": 2330
+  },
+  {
+    "stream": "slot X-2a",
+    "counter": 1,
+    "purpose": "X-wind-negative: magnitude",
+    "range": 50,
+    "result": 20
+  },
+  {
+    "stream": "slot X-2b",
+    "counter": 0,
+    "purpose": "X-2b: base cell among 2557 eligible",
+    "range": 2557,
+    "result": 1476
+  },
+  {
+    "stream": "slot X-2b",
+    "counter": 1,
+    "purpose": "X-wind-negative: magnitude",
+    "range": 50,
+    "result": 44
+  },
+  {
+    "stream": "slot X-3a",
+    "counter": 0,
+    "purpose": "X-3a: base cell among 2556 eligible",
+    "range": 2556,
+    "result": 10
+  },
+  {
+    "stream": "slot X-3b",
+    "counter": 0,
+    "purpose": "X-3b: base cell among 2555 eligible",
+    "range": 2555,
+    "result": 1274
+  },
+  {
+    "stream": "slot X-4a",
+    "counter": 0,
+    "purpose": "X-4a: base cell among 2554 eligible",
+    "range": 2554,
+    "result": 1695
+  },
+  {
+    "stream": "slot X-4b",
+    "counter": 0,
+    "purpose": "X-4b: base cell among 2553 eligible",
+    "range": 2553,
+    "result": 474
+  },
+  {
+    "stream": "slot X-5a",
+    "counter": 0,
+    "purpose": "X-5a: base cell among 2552 eligible",
+    "range": 2552,
+    "result": 1540
+  },
+  {
+    "stream": "slot X-5b",
+    "counter": 0,
+    "purpose": "X-5b: base cell among 2551 eligible",
+    "range": 2551,
+    "result": 2022
+  },
+  {
+    "stream": "slot X-6a",
+    "counter": 0,
+    "purpose": "X-false-declaration: which declaration",
+    "range": 2,
+    "result": 1
+  },
+  {
+    "stream": "slot X-6a",
+    "counter": 1,
+    "purpose": "X-6a: base cell among 2550 eligible",
+    "range": 2550,
+    "result": 1339
+  },
+  {
+    "stream": "slot X-6b",
+    "counter": 0,
+    "purpose": "X-false-declaration: which declaration",
+    "range": 2,
+    "result": 1
+  },
+  {
+    "stream": "slot X-6b",
+    "counter": 1,
+    "purpose": "X-false-declaration: which declaration",
+    "range": 2,
+    "result": 0
+  },
+  {
+    "stream": "slot X-6b",
+    "counter": 2,
+    "purpose": "X-6b: base cell among 2549 eligible",
+    "range": 2549,
+    "result": 852
+  },
+  {
+    "stream": "slot X-7a",
+    "counter": 0,
+    "purpose": "X-7a: base cell among 36 eligible",
+    "range": 36,
+    "result": 2
+  },
+  {
+    "stream": "slot X-7b",
+    "counter": 0,
+    "purpose": "X-7b: base cell among 35 eligible",
+    "range": 35,
+    "result": 0
+  },
+  {
+    "stream": "slot X-8a",
+    "counter": 0,
+    "purpose": "X-8a: operator of the compound",
+    "range": 3,
+    "result": 2
+  },
+  {
+    "stream": "slot X-8a",
+    "counter": 1,
+    "purpose": "X-8a: operator of the compound",
+    "range": 5,
+    "result": 0
+  },
+  {
+    "stream": "slot X-8a",
+    "counter": 2,
+    "purpose": "X-8a: base cell among 1273 eligible",
+    "range": 1273,
+    "result": 254
+  },
+  {
+    "stream": "slot X-8b",
+    "counter": 0,
+    "purpose": "X-8b: operator of the compound",
+    "range": 3,
+    "result": 1
+  },
+  {
+    "stream": "slot X-8b",
+    "counter": 1,
+    "purpose": "X-8b: operator of the compound",
+    "range": 5,
+    "result": 4
+  },
+  {
+    "stream": "slot X-8b",
+    "counter": 2,
+    "purpose": "X-8b: base cell among 2547 eligible",
+    "range": 2547,
+    "result": 2223
+  },
+  {
+    "stream": "slot X-8b",
+    "counter": 3,
+    "purpose": "X-wind-negative: magnitude",
+    "range": 50,
+    "result": 2
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 0,
+    "purpose": "which slot gets which identifier [1 of 48]",
+    "range": 48,
+    "result": 34
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 1,
+    "purpose": "which slot gets which identifier [2 of 48]",
+    "range": 47,
+    "result": 44
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 2,
+    "purpose": "which slot gets which identifier [3 of 48]",
+    "range": 46,
+    "result": 15
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 3,
+    "purpose": "which slot gets which identifier [4 of 48]",
+    "range": 45,
+    "result": 11
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 4,
+    "purpose": "which slot gets which identifier [5 of 48]",
+    "range": 44,
+    "result": 32
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 5,
+    "purpose": "which slot gets which identifier [6 of 48]",
+    "range": 43,
+    "result": 31
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 6,
+    "purpose": "which slot gets which identifier [7 of 48]",
+    "range": 42,
+    "result": 9
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 7,
+    "purpose": "which slot gets which identifier [8 of 48]",
+    "range": 41,
+    "result": 17
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 8,
+    "purpose": "which slot gets which identifier [9 of 48]",
+    "range": 40,
+    "result": 11
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 9,
+    "purpose": "which slot gets which identifier [10 of 48]",
+    "range": 39,
+    "result": 1
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 10,
+    "purpose": "which slot gets which identifier [11 of 48]",
+    "range": 38,
+    "result": 11
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 11,
+    "purpose": "which slot gets which identifier [12 of 48]",
+    "range": 37,
+    "result": 23
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 12,
+    "purpose": "which slot gets which identifier [13 of 48]",
+    "range": 36,
+    "result": 25
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 13,
+    "purpose": "which slot gets which identifier [14 of 48]",
+    "range": 35,
+    "result": 18
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 14,
+    "purpose": "which slot gets which identifier [15 of 48]",
+    "range": 34,
+    "result": 22
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 15,
+    "purpose": "which slot gets which identifier [16 of 48]",
+    "range": 33,
+    "result": 20
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 16,
+    "purpose": "which slot gets which identifier [17 of 48]",
+    "range": 32,
+    "result": 9
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 17,
+    "purpose": "which slot gets which identifier [18 of 48]",
+    "range": 31,
+    "result": 8
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 18,
+    "purpose": "which slot gets which identifier [19 of 48]",
+    "range": 30,
+    "result": 27
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 19,
+    "purpose": "which slot gets which identifier [20 of 48]",
+    "range": 29,
+    "result": 6
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 20,
+    "purpose": "which slot gets which identifier [21 of 48]",
+    "range": 28,
+    "result": 9
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 21,
+    "purpose": "which slot gets which identifier [22 of 48]",
+    "range": 27,
+    "result": 14
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 22,
+    "purpose": "which slot gets which identifier [23 of 48]",
+    "range": 26,
+    "result": 4
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 23,
+    "purpose": "which slot gets which identifier [24 of 48]",
+    "range": 25,
+    "result": 18
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 24,
+    "purpose": "which slot gets which identifier [25 of 48]",
+    "range": 24,
+    "result": 16
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 25,
+    "purpose": "which slot gets which identifier [26 of 48]",
+    "range": 23,
+    "result": 5
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 26,
+    "purpose": "which slot gets which identifier [27 of 48]",
+    "range": 22,
+    "result": 1
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 27,
+    "purpose": "which slot gets which identifier [28 of 48]",
+    "range": 21,
+    "result": 19
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 28,
+    "purpose": "which slot gets which identifier [29 of 48]",
+    "range": 20,
+    "result": 17
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 29,
+    "purpose": "which slot gets which identifier [30 of 48]",
+    "range": 19,
+    "result": 9
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 30,
+    "purpose": "which slot gets which identifier [31 of 48]",
+    "range": 18,
+    "result": 2
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 31,
+    "purpose": "which slot gets which identifier [32 of 48]",
+    "range": 17,
+    "result": 10
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 32,
+    "purpose": "which slot gets which identifier [33 of 48]",
+    "range": 16,
+    "result": 1
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 33,
+    "purpose": "which slot gets which identifier [34 of 48]",
+    "range": 15,
+    "result": 0
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 34,
+    "purpose": "which slot gets which identifier [35 of 48]",
+    "range": 14,
+    "result": 6
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 35,
+    "purpose": "which slot gets which identifier [36 of 48]",
+    "range": 13,
+    "result": 5
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 36,
+    "purpose": "which slot gets which identifier [37 of 48]",
+    "range": 12,
+    "result": 4
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 37,
+    "purpose": "which slot gets which identifier [38 of 48]",
+    "range": 11,
+    "result": 4
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 38,
+    "purpose": "which slot gets which identifier [39 of 48]",
+    "range": 10,
+    "result": 2
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 39,
+    "purpose": "which slot gets which identifier [40 of 48]",
+    "range": 9,
+    "result": 0
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 40,
+    "purpose": "which slot gets which identifier [41 of 48]",
+    "range": 8,
+    "result": 0
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 41,
+    "purpose": "which slot gets which identifier [42 of 48]",
+    "range": 7,
+    "result": 3
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 42,
+    "purpose": "which slot gets which identifier [43 of 48]",
+    "range": 6,
+    "result": 0
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 43,
+    "purpose": "which slot gets which identifier [44 of 48]",
+    "range": 5,
+    "result": 0
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 44,
+    "purpose": "which slot gets which identifier [45 of 48]",
+    "range": 4,
+    "result": 2
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 45,
+    "purpose": "which slot gets which identifier [46 of 48]",
+    "range": 3,
+    "result": 0
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 46,
+    "purpose": "which slot gets which identifier [47 of 48]",
+    "range": 2,
+    "result": 1
+  },
+  {
+    "stream": "task identifiers",
+    "counter": 47,
+    "purpose": "which slot gets which identifier [48 of 48]",
+    "range": 1,
+    "result": 0
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 0,
+    "purpose": "cross-platform subset: complete [1 of 3]",
+    "range": 16,
+    "result": 11
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 1,
+    "purpose": "cross-platform subset: complete [2 of 3]",
+    "range": 15,
+    "result": 7
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 2,
+    "purpose": "cross-platform subset: complete [3 of 3]",
+    "range": 14,
+    "result": 7
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 3,
+    "purpose": "cross-platform subset: under-specified [1 of 3]",
+    "range": 16,
+    "result": 13
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 4,
+    "purpose": "cross-platform subset: under-specified [2 of 3]",
+    "range": 15,
+    "result": 13
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 5,
+    "purpose": "cross-platform subset: under-specified [3 of 3]",
+    "range": 14,
+    "result": 11
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 6,
+    "purpose": "cross-platform subset: defect-boundary [1 of 3]",
+    "range": 16,
+    "result": 15
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 7,
+    "purpose": "cross-platform subset: defect-boundary [2 of 3]",
+    "range": 15,
+    "result": 7
+  },
+  {
+    "stream": "cross-platform subset",
+    "counter": 8,
+    "purpose": "cross-platform subset: defect-boundary [3 of 3]",
+    "range": 14,
+    "result": 2
+  }
+]

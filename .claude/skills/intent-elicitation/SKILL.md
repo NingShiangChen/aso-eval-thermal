@@ -6,7 +6,7 @@ description: >-
   whenever the user's request is missing the indicator, site, season/time,
   success threshold, or fidelity and it cannot be safely defaulted — even if the
   user seems to want an immediate number.
-version: 0.2.0
+version: 0.3.0
 backends: []
 inputs: [a natural-language evaluation request]
 outputs: [filled intent slots, or documented defaults]
@@ -14,16 +14,17 @@ outputs: [filled intent slots, or documented defaults]
 
 # intent-elicitation — the five questions
 
-A protocol skill (no computation) that establishes the context required for an
-evaluation to be *interpreted and reproduced* before any number is produced. It implements
+A protocol skill (no computation) that guarantees an evaluation is
+*interpretable and reproducible* before any number is produced. It implements
 the five-question protocol defined in `../../../contract/elicitation-protocol.md`.
-Term authority: `../../../GLOSSARY.md`.
+Terms are defined in `../../../GLOSSARY.md`.
 
 ## Step 0 — route before questioning
 First establish **where Tmrt comes from**, because the routes need disjoint data:
 
-- **Measured** — globe thermometer (→ `globe-to-tmrt`; needs globe diameter and
-  emissivity) or a true Tmrt sensor. Needs **no** radiation, cloud, sky view
+- **Measured** — globe thermometer (→ `globe-to-tmrt`; needs the globe's
+  diameter and emissivity) or a true Tmrt sensor. Also needs the height of the
+  wind measurement and of the sensors. Needs **no** radiation, cloud, sky view
   factor, or coordinates.
 - **Simulated** — computed from solar geometry; needs coordinates, date/time,
   cloud cover, global radiation, sky view factor, albedo.
@@ -41,6 +42,13 @@ Trigger when **any** required slot is unspecified and not safely defaultable:
 
 If all missing slots have safe defaults (subject profile, fidelity), proceed
 and record the assumptions instead of asking.
+
+**The reference conditions of a measurement are not such slots.** The height
+of the wind measurement, the origin of Tmrt, the sensor height and the globe's
+diameter and emissivity have no silent default (contract clause C-6). When
+`weather-prep` returns open points, ask for exactly those. Continue on a
+documented default only where the user or the task allows it, by naming the
+parameter in `assume_defaults`; the report then shows the assumption.
 
 ## Preconditions (inputs)
 A natural-language request from the researcher.
@@ -61,8 +69,9 @@ result will and will not mean (e.g. an abstract point evaluation with no site).
 
 ## Validation hook
 Not applicable directly (no computation), but this skill ensures downstream
-results can be meaningfully validated and reported. (See `../../../CLAUDE.md` §6.)
+results can be meaningfully validated and reported (`../../../CLAUDE.md`, section 2).
 
 ## Version history
+- 0.3.0 — reference conditions are asked for, never defaulted silently.
 - 0.2.0 — added Step 0 routing branch (measured vs simulated Tmrt).
 - 0.1.0 — initial version.

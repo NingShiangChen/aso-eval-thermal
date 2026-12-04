@@ -1,0 +1,8 @@
+{
+  "format": "aso-eval-thermal-seed/1",
+  "seed": "501f50aaf705375f5634edcf9bd15c2709ba8cae|9b145155a0909b0dbc00306ee45de3cc3b3a720c|f94029b511a2f31cc7d27ef064fded660a83e084ca5aeee905db9fac6056815b",
+  "rule": "content commit of freeze record 2 | content commit of seal record 4 | sha256 of tasks/grid-levels.json",
+  "freeze": 2,
+  "seal": 4,
+  "levels_sha256": "f94029b511a2f31cc7d27ef064fded660a83e084ca5aeee905db9fac6056815b"
+}

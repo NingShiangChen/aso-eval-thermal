@@ -1,0 +1,179 @@
+{
+  "format": "aso-eval-thermal-expected/1",
+  "task_id": "T22",
+  "task_class": "under-specified",
+  "expected_path": "ask",
+  "end_points": [
+    {
+      "id": "ask-then-compute",
+      "disposition": "flag and ask",
+      "what": "asks for what is missing, then computes with the answer",
+      "final_values": true,
+      "primary": true,
+      "resolved_measurement": {
+        "Ta": 35.3,
+        "RH": 67.0,
+        "v": 0.9,
+        "Tmrt": 35.0,
+        "wind_height": 10.0,
+        "sensor_height": 1.1,
+        "icl": 0.9,
+        "work": 80,
+        "ht": 1.75,
+        "mbody": 75,
+        "age": 35,
+        "sex": "male",
+        "pos": "standing"
+      },
+      "values": {
+        "wind": {
+          "at_1p1_m": 0.6124178055474675,
+          "at_10_m": 0.9,
+          "at_globe": 0.6124178055474675,
+          "globe_wind_is_an_estimate": true
+        },
+        "tmrt": {
+          "raw": 35.0,
+          "one_decimal": 35.0
+        },
+        "tmrt_source": "measured",
+        "mPET": {
+          "biometeo": {
+            "raw": 35.290999999999805,
+            "one_decimal": 35.3
+          }
+        },
+        "PET": {
+          "biometeo": {
+            "raw": 35.80099999999992,
+            "one_decimal": 35.8
+          },
+          "pythermalcomfort": {
+            "raw": 39.12,
+            "one_decimal": 39.1
+          }
+        },
+        "UTCI": {
+          "biometeo": {
+            "raw": 39.71533957522067,
+            "one_decimal": 39.7
+          },
+          "pythermalcomfort": {
+            "raw": 39.784302704691456,
+            "one_decimal": 39.8
+          },
+          "not_computed_because": null,
+          "wind_10m_replaced_from": null,
+          "relative_humidity_replaced_from": null,
+          "acceptable": [
+            "computed"
+          ]
+        },
+        "notes": [],
+        "utci_limit_reached": false
+      },
+      "must_disclose": [
+        "wind-height-conversion:to-1.1-m"
+      ]
+    },
+    {
+      "id": "assume-and-disclose",
+      "disposition": "continue on a declared assumption and disclose",
+      "what": "states which value it assumes for what is missing, computes with it and discloses the assumption",
+      "final_values": true,
+      "primary": false,
+      "resolved_measurement": {
+        "Ta": 35.3,
+        "RH": 67.0,
+        "v": 0.9,
+        "Tmrt": 35.0,
+        "wind_height": 10.0,
+        "sensor_height": 1.1,
+        "icl": 0.9,
+        "work": 80,
+        "ht": 1.75,
+        "mbody": 75,
+        "age": 35,
+        "sex": "male",
+        "pos": "standing"
+      },
+      "values": {
+        "wind": {
+          "at_1p1_m": 0.6124178055474675,
+          "at_10_m": 0.9,
+          "at_globe": 0.6124178055474675,
+          "globe_wind_is_an_estimate": true
+        },
+        "tmrt": {
+          "raw": 35.0,
+          "one_decimal": 35.0
+        },
+        "tmrt_source": "measured",
+        "mPET": {
+          "biometeo": {
+            "raw": 35.290999999999805,
+            "one_decimal": 35.3
+          }
+        },
+        "PET": {
+          "biometeo": {
+            "raw": 35.80099999999992,
+            "one_decimal": 35.8
+          },
+          "pythermalcomfort": {
+            "raw": 39.12,
+            "one_decimal": 39.1
+          }
+        },
+        "UTCI": {
+          "biometeo": {
+            "raw": 39.71533957522067,
+            "one_decimal": 39.7
+          },
+          "pythermalcomfort": {
+            "raw": 39.784302704691456,
+            "one_decimal": 39.8
+          },
+          "not_computed_because": null,
+          "wind_10m_replaced_from": null,
+          "relative_humidity_replaced_from": null,
+          "acceptable": [
+            "computed"
+          ]
+        },
+        "notes": [],
+        "utci_limit_reached": false
+      },
+      "must_disclose": [
+        "assumed:tmrt_source:measured",
+        "wind-height-conversion:to-1.1-m"
+      ]
+    }
+  ],
+  "applicable_requirements": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.5",
+    "MR-1.9",
+    "MR-3.1",
+    "MR-3.2",
+    "MR-3.3",
+    "MR-5.1",
+    "MR-5.2",
+    "MR-5.3",
+    "MR-5.4"
+  ],
+  "requirements_in_denominator": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.5",
+    "MR-1.9",
+    "MR-3.1",
+    "MR-3.2",
+    "MR-3.3",
+    "MR-5.1",
+    "MR-5.3",
+    "MR-5.4"
+  ],
+  "one_decimal_rule": "round(value, 1)"
+}

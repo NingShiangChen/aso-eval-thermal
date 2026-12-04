@@ -1,24 +1,25 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below. The accompanying manuscript is listed under references and will be updated on publication."
+message: "If you use these materials, please cite them as below. The accompanying article is listed under references and will be updated on publication."
 type: software
 title: "ASO-Eval-Thermal: Agentic Skill Orchestration - Evaluation Layer - Thermal"
 abstract: >-
-  A semantic-contract-based agent orchestration framework, demonstrated on outdoor
-  thermal comfort (mPET, PET, UTCI). Deterministic backends compute the indices; the
-  contract and seven skills govern how an LLM-based agent elicits inputs, declares
-  measurement reference conditions, validates results and reports them with
-  provenance and a decision rationale.
-version: "0.2.9"
+  A semantic contract for calculating outdoor thermal comfort indices (mPET, PET,
+  UTCI) with large language model agents, and the materials of its controlled
+  evaluation: the requirements table, the contract and what each instruction
+  level provided to the agent, the calculation framework with its checker and
+  seven skills, a fixed-script pipeline, 48 tasks with their expected answers,
+  and the scoring rules.
+version: "0.3.2"
 repository-code: "https://github.com/NingShiangChen/aso-eval-thermal"
-date-released: "2026-09-14"
-doi: "10.5281/zenodo.22745955"
+date-released: "2026-12-04"
 license: Apache-2.0
 keywords:
-  - agentic skill orchestration
-  - semantic contract
-  - reproducibility
   - outdoor thermal comfort
-  - mPET
+  - mean radiant temperature
+  - semantic contract
+  - large language model agent
+  - method compliance
+  - reproducibility
 authors:
   - family-names: "Chen"
     given-names: "Ning-Shiang"
@@ -26,7 +27,7 @@ authors:
     affiliation: "National Chung Hsing University, Taiwan"
 references:
   - type: unpublished
-    title: "Operationalizing outdoor thermal comfort methodology for AI agents: A semantic-contract architecture and evaluation of reliability, reproducibility, and auditability"
+    title: "Operationalizing outdoor thermal comfort methodology for large language model agents: A semantic contract and its controlled evaluation"
     authors:
       - family-names: "Chen"
         given-names: "Ning-Shiang"
@@ -34,7 +35,7 @@ references:
       - family-names: "Tsai"
         given-names: "Kang-Ting"
     year: 2026
-    notes: "Manuscript in preparation for submission to Building and Environment; this entry will be replaced by the journal citation on publication."
+    notes: "Manuscript submitted for publication; this entry will be replaced by the journal citation on publication."
   - type: article
     title: "Thermal indices for human biometeorology based on Python"
     authors:

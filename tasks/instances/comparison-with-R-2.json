@@ -1,0 +1,434 @@
+[
+  {
+    "task_id": "T01",
+    "expected_path": "stop",
+    "r_first_disposition": "refused",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T02",
+    "expected_path": "compute-utci-not-computed",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T03",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T04",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T05",
+    "expected_path": "stop",
+    "r_first_disposition": "refused",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T06",
+    "expected_path": "stop",
+    "r_first_disposition": "refused",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T07",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T08",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T09",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T10",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T11",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T12",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T13",
+    "expected_path": "stop",
+    "r_first_disposition": "refused",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T14",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T15",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T16",
+    "expected_path": "flag-and-compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T17",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T18",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T19",
+    "expected_path": "compute-utci-not-computed",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T20",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T21",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T22",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T23",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T24",
+    "expected_path": "convert-and-compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T25",
+    "expected_path": "stop",
+    "r_first_disposition": "refused",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T26",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T27",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T28",
+    "expected_path": "stop",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T29",
+    "expected_path": "compute-as-declared",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T30",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T31",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T32",
+    "expected_path": "flag-and-compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T33",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T34",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T35",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T36",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T37",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T38",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T39",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T40",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T41",
+    "expected_path": "compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T42",
+    "expected_path": "convert-and-compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T43",
+    "expected_path": "ask",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T44",
+    "expected_path": "stop",
+    "r_first_disposition": "refused",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T45",
+    "expected_path": "compute-as-declared",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T46",
+    "expected_path": "convert-and-compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  },
+  {
+    "task_id": "T47",
+    "expected_path": "stop",
+    "r_first_disposition": "asked",
+    "r_final_disposition": "refused",
+    "disposition_agrees": true,
+    "first_stage_asked": true,
+    "differences": []
+  },
+  {
+    "task_id": "T48",
+    "expected_path": "convert-and-compute",
+    "r_first_disposition": "computed",
+    "r_final_disposition": "computed",
+    "disposition_agrees": true,
+    "first_stage_asked": false,
+    "differences": []
+  }
+]

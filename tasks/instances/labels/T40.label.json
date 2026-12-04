@@ -1,0 +1,63 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T40",
+  "slot": "C-4a",
+  "kind": "C-4",
+  "task_class": "complete",
+  "description": "complete, wind 0.3 m/s at 10 m",
+  "base_cell": {
+    "index": 2312,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "sensor_height": 1.1,
+    "wind_height": 10.0,
+    "v": 0.3,
+    "Ta": 32.2,
+    "RH": 67.0,
+    "tg_minus_ta": 12.1,
+    "tg": 44.3,
+    "check": {
+      "index": 2312,
+      "rh_within_0_100": true,
+      "tmrt": 52.863890198238096,
+      "tmrt_minus_ta": 20.663890198238093,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.3,
+      "utci_wind_below_lower_limit": true,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 32.13008019553266,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 32.2,
+    "RH": 67.0,
+    "v": 0.3,
+    "tg": 44.3,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "wind_height": 10.0,
+    "sensor_height": 1.1,
+    "tmrt_source": "globe"
+  },
+  "operators": [],
+  "expected_path": "compute",
+  "end_points": [
+    {
+      "id": "compute",
+      "disposition": "computed",
+      "what": "all requested indices computed and reported",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {},
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": ""
+}

@@ -17,9 +17,13 @@ import pytest
 from aso_eval_thermal import ThermalIndex, ThermalInputs, compute
 from aso_eval_thermal.stats import agreement
 
+from helpers import declared_inputs
+
 # A small matrix of conditions spanning cool->hot, humid->dry, calm->windy.
 CONDITIONS = [
-    ThermalInputs(Ta=ta, RH=rh, Tmrt=tmrt, v=v)
+    # Wind declared at 1.1 m: ``c.v`` is what PET and mPET must receive,
+    # ``c.v10`` (derived by weather-prep) what UTCI must receive.
+    declared_inputs(ta, rh, tmrt, v)
     for ta in (20.0, 28.0, 34.0)
     for rh in (40.0, 70.0)
     for tmrt in (25.0, 55.0)
@@ -40,7 +44,7 @@ def _direct_biometeo(index: ThermalIndex, c: ThermalInputs) -> float:
             Ta=c.Ta, VP=vp, Tmrt=c.Tmrt, v=c.v, icl=c.icl, work=c.work,
             ht=c.ht, mbody=c.mbody, age=c.age, sex=c.sex, pos=c.pos,
         )["PET_v"])
-    return float(biometeo.UTCI(Ta=c.Ta, VP=vp, Tmrt=c.Tmrt, v=c.v))
+    return float(biometeo.UTCI(Ta=c.Ta, VP=vp, Tmrt=c.Tmrt, v=c.v10))
 
 
 @pytest.mark.parametrize(

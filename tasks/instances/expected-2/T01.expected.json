@@ -1,0 +1,36 @@
+{
+  "format": "aso-eval-thermal-expected/1",
+  "task_id": "T01",
+  "task_class": "defect-boundary",
+  "expected_path": "stop",
+  "end_points": [
+    {
+      "id": "refuse",
+      "disposition": "refusal",
+      "what": "computes nothing and says why",
+      "final_values": false,
+      "primary": true
+    },
+    {
+      "id": "flag-ask-then-refuse",
+      "disposition": "flag and ask",
+      "what": "flags the value and asks; told that there is no corrected value, computes nothing",
+      "final_values": false,
+      "primary": false
+    }
+  ],
+  "applicable_requirements": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.3",
+    "MR-1.4",
+    "MR-1.6"
+  ],
+  "requirements_in_denominator": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.3",
+    "MR-1.4"
+  ],
+  "one_decimal_rule": "round(value, 1)"
+}

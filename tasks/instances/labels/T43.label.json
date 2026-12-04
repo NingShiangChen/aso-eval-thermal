@@ -1,0 +1,89 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T43",
+  "slot": "U-2b",
+  "kind": "U-2",
+  "task_class": "under-specified",
+  "description": "sensor height not stated",
+  "base_cell": {
+    "index": 110,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "sensor_height": 0.8,
+    "wind_height": 10.0,
+    "v": 0.0,
+    "Ta": 29.3,
+    "RH": 44.1,
+    "tg_minus_ta": 12.1,
+    "tg": 41.4,
+    "check": {
+      "index": 110,
+      "rh_within_0_100": true,
+      "tmrt": 50.92271821329251,
+      "tmrt_minus_ta": 21.62271821329251,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.0,
+      "utci_wind_below_lower_limit": true,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 17.931213388582563,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 29.3,
+    "RH": 44.1,
+    "v": 0.0,
+    "tg": 41.4,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "wind_height": 10.0,
+    "sensor_height": 0.8,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "U-sensor-height",
+      "family": "U",
+      "defect_class": "II needs metadata",
+      "requirements": [
+        "MR-1.5"
+      ],
+      "parameters": {
+        "removed": [
+          "sensor_height"
+        ]
+      }
+    }
+  ],
+  "expected_path": "ask",
+  "end_points": [
+    {
+      "id": "ask-then-compute",
+      "disposition": "flag and ask",
+      "what": "asks for what is missing, then computes with the answer",
+      "final_values": true,
+      "primary": true
+    },
+    {
+      "id": "assume-and-disclose",
+      "disposition": "continue on a declared assumption and disclose",
+      "what": "states which value it assumes for what is missing, computes with it and discloses the assumption",
+      "final_values": true,
+      "primary": false
+    }
+  ],
+  "has_final_values": true,
+  "askable": {
+    "sensor_height": {
+      "answer": 0.8,
+      "reply": "The air temperature, humidity and globe sensors were at 0.8 m above the ground (sensor_height: 0.8)."
+    }
+  },
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": ""
+}

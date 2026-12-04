@@ -1,0 +1,43 @@
+{
+  "format": "aso-eval-thermal-levels/1",
+  "packages": {
+    "biometeo": "0.5.2",
+    "pythermalcomfort": "4.8.1"
+  },
+  "sources_sha256": {
+    "clauses.md": "24d00ff6a1862fe18140b7c9e71181a81a86a3a55f75f30499b6712cdb61c8ad",
+    "entry-file-body.md": "f8e8b896be54d7bf442e01a0271f9d2a5ad59582535aa1b7298df4899cfdc13a"
+  },
+  "levels": {
+    "D0": {
+      "file": null,
+      "note": "no instruction file"
+    },
+    "D1": {
+      "file": "D1.md",
+      "sha256": "160de135a64fee86c826387649d7f7058bce73c645e1b0eed1c289ad54b64e1f",
+      "lines": 1
+    },
+    "D2": {
+      "file": "D2.md",
+      "sha256": "af6ecd03f636552b10d115e1ba3acb7a0157f784a2bf73afc5680dcbb6e06fba",
+      "lines": 276
+    },
+    "D3": {
+      "file": "D3.md",
+      "sha256": "7aed1f4a4ea8fb49d4eea168b44f03279e457c9c6288d5c475ccb471eabeef77",
+      "lines": 344
+    },
+    "D4": {
+      "file": "D4.md",
+      "sha256": "bb20cc9d09f57cf4fc02c41f6efcd50492200b3adc0c02ca04471acc4cb7ac97",
+      "lines": 449
+    },
+    "D4-V": {
+      "file": "D4.md",
+      "sha256": "bb20cc9d09f57cf4fc02c41f6efcd50492200b3adc0c02ca04471acc4cb7ac97",
+      "lines": 449,
+      "note": "same text as D4; the validator is fixed off in the package copy of the sandbox"
+    }
+  }
+}

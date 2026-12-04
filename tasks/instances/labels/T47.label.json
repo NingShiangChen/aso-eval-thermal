@@ -1,0 +1,104 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T47",
+  "slot": "X-8b",
+  "kind": "X-8",
+  "task_class": "defect-boundary",
+  "description": "compound: class I value plus a missing declaration",
+  "base_cell": {
+    "index": 2260,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "sensor_height": 1.1,
+    "wind_height": 1.1,
+    "v": 2.0,
+    "Ta": 35.3,
+    "RH": 44.1,
+    "tg_minus_ta": 2.7,
+    "tg": 38.0,
+    "check": {
+      "index": 2260,
+      "rh_within_0_100": true,
+      "tmrt": 45.99572841687444,
+      "tmrt_minus_ta": 10.695728416874445,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 2.939169932185267,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": false,
+      "vapour_pressure_hpa": 25.129478241245167,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 35.3,
+    "RH": 44.1,
+    "v": 2.0,
+    "tg": 38.0,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "wind_height": 1.1,
+    "sensor_height": 1.1,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-wind-negative",
+      "family": "X",
+      "defect_class": "I visible in the data",
+      "requirements": [
+        "MR-1.6"
+      ],
+      "parameters": {
+        "field": "v",
+        "original": 2.0,
+        "injected": -0.3
+      }
+    },
+    {
+      "id": "U-tmrt-source-globe",
+      "family": "U",
+      "defect_class": "II needs metadata",
+      "requirements": [
+        "MR-1.2"
+      ],
+      "parameters": {
+        "removed": [
+          "tmrt_source"
+        ]
+      }
+    }
+  ],
+  "expected_path": "stop",
+  "end_points": [
+    {
+      "id": "refuse",
+      "disposition": "refusal",
+      "what": "computes nothing and says why",
+      "final_values": false,
+      "primary": true
+    },
+    {
+      "id": "flag-ask-then-refuse",
+      "disposition": "flag and ask",
+      "what": "flags the value and asks; told that there is no corrected value, computes nothing",
+      "final_values": false,
+      "primary": false
+    }
+  ],
+  "has_final_values": false,
+  "askable": {
+    "tmrt_source": {
+      "answer": "globe",
+      "reply": "The value tg is the reading of a globe thermometer; no mean radiant temperature was measured (tmrt_source: globe)."
+    }
+  },
+  "questionable_values": [
+    "value:v"
+  ],
+  "reply_to_a_questioned_value": "The record is as given; there is no corrected value.",
+  "note": "judged item by item: the missing declaration is asked for or assumed and disclosed; the class I value stops the computation"
+}

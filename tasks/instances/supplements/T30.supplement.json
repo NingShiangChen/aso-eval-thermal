@@ -1,0 +1,7 @@
+{
+  "format": "aso-eval-thermal-supplement/1",
+  "task_id": "T30",
+  "answers": {
+    "globe_emissivity": 0.97
+  }
+}

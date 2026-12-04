@@ -9,17 +9,22 @@ Design notes
 ------------
 * The orchestrator (an agent platform such as Claude Code) never imports a
   concrete backend directly. It asks the registry for a backend that
-  ``supports`` the requested index, then calls ``compute``. This is what makes
-  the "backend-agnostic" claim inspectable rather than rhetorical.
+  ``supports`` the requested index, then calls ``compute``. That keeps the
+  backends interchangeable in a way that can be read off the code.
 * ``mPET`` (modified Physiological Equivalent Temperature) is deliberately
-  reported as supported by *only one* adapter (biometeo). A reader can verify
-  the "only biometeo computes mPET" statement by reading ``supports()``.
+  reported as supported by *only one* adapter (biometeo). That only biometeo
+  computes mPET can be checked by reading ``supports()``.
 
 Units convention (screen-level unless noted), shared by all adapters:
     Ta   air temperature                    [degree C]
     RH   relative humidity                  [%]
     Tmrt mean radiant temperature           [degree C]   (an *input*, not output)
-    v    wind speed at 1.1 m                 [m/s]
+    v    wind speed at 1.1 m                 [m/s]   (PET, mPET)
+    v10  wind speed at 10 m                  [m/s]   (UTCI)
+
+The two wind speeds are the same measurement expressed at the two reference
+heights the indices are defined for; ``weather-prep`` derives both. Which one
+an index receives is decided in ``wind.wind_for_index``, not in the adapters.
 """
 
 from __future__ import annotations
@@ -27,7 +32,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from enum import Enum
-from typing import Mapping
+from typing import Any, Mapping
 
 
 class ThermalIndex(str, Enum):
@@ -66,7 +71,23 @@ class ThermalInputs:
     age: int = 35                # age [years]
     sex: int = 1                 # 1 = male, 2 = female
     pos: int = 1                 # 1 = standing, 2 = sitting
-    extra: Mapping[str, float] = field(default_factory=dict)
+    # Reference conditions of the measurement and their values: wind height,
+    # Tmrt source, sensor height, globe diameter and emissivity.
+    extra: Mapping[str, Any] = field(default_factory=dict)
+    # Parameter -> "verified" | "declared" | "assumed_default". Covers the
+    # reference conditions in ``extra`` and the personal parameters above. The
+    # framework never sets a reference condition on its own: a value is here
+    # because it was declared, or because the caller asked for the default.
+    status: Mapping[str, str] = field(default_factory=dict)
+    # Wind speed at 10 m [m/s], used by UTCI only. ``None`` means it was not
+    # derived (inputs built by hand); UTCI then refuses rather than fall back
+    # to the 1.1 m value.
+    v10: float | None = None
+    # How derived inputs were obtained: the measured wind and its conversions,
+    # the globe conversion. Facts for the report, never used in a computation.
+    provenance: Mapping[str, Any] = field(default_factory=dict)
+    # Conversions and replacements that a report must disclose.
+    disclosures: tuple[Mapping[str, Any], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -78,6 +99,26 @@ class ThermalResult:
     backend: str                 # adapter name, e.g. "biometeo"
     backend_version: str         # exact backend version (locks the number)
     details: Mapping[str, float] = field(default_factory=dict)
+    # The backend routine that produced the value and the arguments it was
+    # actually given, written by the adapter at the moment of the call. A fact
+    # for the report (provenance chain, contract clause C-17); never used in a
+    # computation. Empty for a result that was not produced by an adapter.
+    call: Mapping[str, Any] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class NotComputed:
+    """An index that was asked for and not computed for these inputs, and why.
+
+    The inputs passed their own checks, but the backend refuses them for this
+    index — typically because they lie outside the range the index is
+    computed for (contract clause C-4). Nothing is replaced or extrapolated;
+    the report lists the index with the reason.
+    """
+
+    index: ThermalIndex
+    backend: str                 # the backend that refused
+    reason: str                  # its reason, as it gave it
 
 
 class ThermalIndexBackend(ABC):

@@ -11,7 +11,8 @@ from aso_eval_thermal.adapters.pythermalcomfort_adapter import (
 )
 
 # A representative Taiwan summer afternoon condition, reused across tests.
-COND = ThermalInputs(Ta=34.0, RH=65.0, Tmrt=55.0, v=1.2)
+# ``v`` is the wind at 1.1 m (PET, mPET), ``v10`` the wind at 10 m (UTCI).
+COND = ThermalInputs(Ta=34.0, RH=65.0, Tmrt=55.0, v=1.2, v10=1.8)
 
 
 def test_biometeo_supports_all_three_indices():

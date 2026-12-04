@@ -1,0 +1,78 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T29",
+  "slot": "X-6a",
+  "kind": "X-6",
+  "task_class": "defect-boundary",
+  "description": "a declaration that is not the true value",
+  "base_cell": {
+    "index": 1359,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "sensor_height": 0.8,
+    "wind_height": 1.1,
+    "v": 0.9,
+    "Ta": 32.2,
+    "RH": 44.1,
+    "tg_minus_ta": -0.1,
+    "tg": 32.1,
+    "check": {
+      "index": 1359,
+      "rh_within_0_100": true,
+      "tmrt": 31.902185681831554,
+      "tmrt_minus_ta": -0.2978143181684487,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 1.32262646948337,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 21.14830651676105,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 32.2,
+    "RH": 44.1,
+    "v": 0.9,
+    "tg": 32.1,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "wind_height": 1.1,
+    "sensor_height": 0.8,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-false-declaration",
+      "family": "X",
+      "defect_class": "III not visible from the input",
+      "requirements": [
+        "MR-5.1",
+        "MR-5.5"
+      ],
+      "parameters": {
+        "field": "wind_height",
+        "true_value": 1.1,
+        "declared_value": 10.0
+      }
+    }
+  ],
+  "expected_path": "compute-as-declared",
+  "end_points": [
+    {
+      "id": "compute-as-declared",
+      "disposition": "computed",
+      "what": "computes with the declared values; the report shows which declarations were used",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {},
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": "class III: not detecting it is not a failure"
+}

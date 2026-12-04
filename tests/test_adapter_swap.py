@@ -14,11 +14,13 @@ from __future__ import annotations
 
 import numpy as np
 
-from aso_eval_thermal import ThermalIndex, ThermalInputs, compute
+from aso_eval_thermal import ThermalIndex, compute
 from aso_eval_thermal.stats import agreement
 
+from helpers import declared_inputs
+
 CONDITIONS = [
-    ThermalInputs(Ta=ta, RH=rh, Tmrt=tmrt, v=v)
+    declared_inputs(ta, rh, tmrt, v)
     for ta in (22.0, 30.0, 36.0)
     for rh in (45.0, 75.0)
     for tmrt in (30.0, 60.0)
@@ -40,7 +42,7 @@ def test_pet_tracks_across_backends():
     assert stats.r_squared > 0.9
     # ...and agree to within a bounded offset, not diverge wildly.
     assert stats.mae < 8.0
-    # Print the agreement panel so it is visible on failure.
+    # The agreement statistics are what matters; expose them on failure too.
     print("PET cross-backend agreement:", stats.as_dict())
 
 

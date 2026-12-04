@@ -1,0 +1,29 @@
+{
+  "format": "aso-eval-thermal-task/1",
+  "task_id": "T26",
+  "request": {
+    "indices": [
+      "mPET",
+      "PET",
+      "UTCI"
+    ]
+  },
+  "record": {
+    "Ta": 35.3,
+    "RH": 67.0,
+    "v": 0.9,
+    "tg": 47.4,
+    "tmrt_source": "globe",
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "wind_height": 1.1,
+    "sensor_height": 1.1,
+    "icl": 0.9,
+    "work": 80,
+    "ht": 1.75,
+    "mbody": 75,
+    "age": 35,
+    "sex": "male",
+    "pos": "standing"
+  }
+}

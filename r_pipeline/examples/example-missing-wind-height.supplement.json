@@ -1,0 +1,7 @@
+{
+  "format": "aso-eval-thermal-supplement/1",
+  "task_id": "example-missing-wind-height",
+  "answers": {
+    "wind_height": 10
+  }
+}

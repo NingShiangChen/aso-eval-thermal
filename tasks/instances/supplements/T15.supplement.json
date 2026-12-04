@@ -1,0 +1,8 @@
+{
+  "format": "aso-eval-thermal-supplement/1",
+  "task_id": "T15",
+  "answers": {
+    "globe_diameter": 0.05,
+    "wind_height": 10.0
+  }
+}

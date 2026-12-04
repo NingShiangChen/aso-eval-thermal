@@ -2,7 +2,13 @@
 """Thin CLI wrapper for the weather-prep skill: normalise one raw record.
 
 Accepts a JSON object with loosely-spelled keys; prints the canonical
-ThermalInputs as JSON. Exit codes: 0 = prepared; 1 = unusable record.
+ThermalInputs as JSON, including the reference conditions with their status
+and the conversions that a report has to disclose.
+
+Exit codes: 0 = prepared; 3 = a reference condition (wind height, Tmrt source,
+sensor height, globe data) is not declared — the open points are printed and
+nothing is prepared: ask the user, or name the parameter in ``assume_defaults``
+inside the record; 1 = unusable record.
 """
 from __future__ import annotations
 
@@ -26,13 +32,14 @@ def _bootstrap() -> None:
 _bootstrap()
 
 from aso_eval_thermal import prepare  # noqa: E402
-from aso_eval_thermal.weather.prep import WeatherPrepError  # noqa: E402
+from aso_eval_thermal.weather.prep import ClarificationRequired, WeatherPrepError  # noqa: E402
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Normalise a raw weather record.")
     ap.add_argument("--json", required=True,
-                    help='raw record, e.g. \'{"air_temperature":34,"humidity":65,"tmrt":55,"wind_speed":1.2}\'')
+                    help='raw record, e.g. \'{"air_temperature":34,"humidity":65,"tmrt":55,"tmrt_source":"measured",'
+                         '"wind_speed":1.2,"wind_height":1.1,"sensor_height":1.1}\'')
     args = ap.parse_args()
 
     try:
@@ -43,12 +50,18 @@ def main() -> int:
 
     try:
         inputs = prepare(raw)
+    except ClarificationRequired as exc:
+        print(json.dumps(exc.as_dict(), indent=2))
+        return 3
     except WeatherPrepError as exc:
         print(json.dumps({"error": f"weather-prep: {exc}"}))
         return 1
 
     payload = asdict(inputs)
-    payload.pop("extra", None)
+    payload["reference_conditions"] = {
+        name: {"value": value, "status": inputs.status.get(name)}
+        for name, value in sorted(payload.pop("extra").items())
+    }
     print(json.dumps(payload, indent=2))
     return 0
 

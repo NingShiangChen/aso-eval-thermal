@@ -5,8 +5,8 @@ under-specified. This protocol defines when the orchestrator must pause to
 clarify, and exactly what it asks. It is the specification behind the
 `intent-elicitation` skill.
 
-The goal is not to interrogate the researcher but to establish the context
-required for a computed result to be *interpreted and reproduced*: an mPET value means nothing without
+The goal is not to interrogate the researcher but to guarantee that a computed
+result is *interpretable and reproducible*: an mPET value means nothing without
 knowing the site, season, and intended use.
 
 ## Step 0 — Route before you ask (the branch)
@@ -18,7 +18,7 @@ nothing.
 
 | Route | Tmrt from | Must also establish | Does **not** need |
 |---|---|---|---|
-| **Measured** | Globe thermometer (→ `globe-to-tmrt`) or a Tmrt sensor | Globe diameter & emissivity; anemometer height | Radiation, cloud cover, SVF, coordinates, date/time |
+| **Measured** | Globe thermometer (→ `globe-to-tmrt`) or a Tmrt sensor | Globe diameter & emissivity; anemometer height; sensor height | Radiation, cloud cover, SVF, coordinates, date/time |
 | **Simulated** | Solar geometry (`biometeo.Tmrt_calc`) | Coordinates, date/time, cloud cover, radiation, SVF, albedo | Globe instrument specifications |
 
 Two points the orchestrator must convey rather than hide:
@@ -27,14 +27,9 @@ Two points the orchestrator must convey rather than hide:
   environment of an existing or proposed site stays inside the framework's
   scope; it does not cross the red line, which bars *design* generation and
   optimization.
-* **The routes are not equally accurate.** The simulated route carries greater
-  uncertainty than the measured route. A report built on the simulated route
-  must explicitly disclose this limitation; presenting the two as
-  interchangeable is a misrepresentation, not a simplification.
-
-> **Design rationale, not user-study evidence.** This routing branch is a
-> design rule. The elicitation protocol has not been validated through a user
-> study.
+* **A report says which route produced Tmrt.** The two routes are different
+  ways of obtaining the same quantity and are not interchangeable; the source
+  of Tmrt is a reference condition and is always reported.
 
 ## When to elicit (trigger condition)
 
@@ -76,7 +71,7 @@ assumptions in the report** instead of asking.
 
 | Slot | Safe default (report it) |
 |---|---|
-| Subject profile | Adult, standing, light activity, 0.5 clo (neutral defaults). |
+| Subject profile | The framework's defaults for the personal parameters; the report marks each one as declared or default. |
 | Personal params for UTCI | Not applicable (UTCI ignores them). |
 | Fidelity | Screening, unless the request implies a final/reported result. |
 
@@ -91,7 +86,9 @@ Once the slots are filled (by answer or by documented default), proceed:
 report's decision rationale must record **which route was taken**, and which
 slots were answered vs defaulted.
 
-Declare the reference frames when calling `weather-prep` — `tmrt_source`, and
-`wind_height` if the anemometer was not at 1.1 m. Undeclared frames do not
-block the computation; they raise warnings that must reach the report. Do not
-suppress them: an unverifiable assumption stated plainly is the goal.
+Declare the reference conditions when calling `weather-prep`: `tmrt_source`,
+`wind_height`, `sensor_height` and, for a globe reading, the globe's diameter
+and emissivity. An undeclared reference condition stops the preparation: the
+framework returns the open points and fills in nothing. Ask for them. Continue
+on a documented default only where the user or the task allows it, by naming
+the parameter in `assume_defaults`; the report then shows the assumption.

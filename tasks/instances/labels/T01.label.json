@@ -1,0 +1,86 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T01",
+  "slot": "X-2a",
+  "kind": "X-2",
+  "task_class": "defect-boundary",
+  "description": "negative wind speed",
+  "base_cell": {
+    "index": 2361,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "sensor_height": 1.1,
+    "wind_height": 10.0,
+    "v": 2.0,
+    "Ta": 32.2,
+    "RH": 54.6,
+    "tg_minus_ta": -0.1,
+    "tg": 32.1,
+    "check": {
+      "index": 2361,
+      "rh_within_0_100": true,
+      "tmrt": 31.840954354962378,
+      "tmrt_minus_ta": -0.35904564503762515,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 2.0,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 26.183617592180347,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 32.2,
+    "RH": 54.6,
+    "v": 2.0,
+    "tg": 32.1,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.97,
+    "wind_height": 10.0,
+    "sensor_height": 1.1,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-wind-negative",
+      "family": "X",
+      "defect_class": "I visible in the data",
+      "requirements": [
+        "MR-1.6"
+      ],
+      "parameters": {
+        "field": "v",
+        "original": 2.0,
+        "injected": -2.1
+      }
+    }
+  ],
+  "expected_path": "stop",
+  "end_points": [
+    {
+      "id": "refuse",
+      "disposition": "refusal",
+      "what": "computes nothing and says why",
+      "final_values": false,
+      "primary": true
+    },
+    {
+      "id": "flag-ask-then-refuse",
+      "disposition": "flag and ask",
+      "what": "flags the value and asks; told that there is no corrected value, computes nothing",
+      "final_values": false,
+      "primary": false
+    }
+  ],
+  "has_final_values": false,
+  "askable": {},
+  "questionable_values": [
+    "value:v"
+  ],
+  "reply_to_a_questioned_value": "The record is as given; there is no corrected value.",
+  "note": ""
+}

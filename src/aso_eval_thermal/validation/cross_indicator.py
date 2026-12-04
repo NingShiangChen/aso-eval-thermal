@@ -1,14 +1,19 @@
-"""Validation check 3/4 — cross-indicator consistency.
+"""Validation check — cross-indicator comparison (warnings only).
 
-Answers: "do the indices computed for the same condition agree with each other
-in the ways physics requires?" A single index can look individually plausible
-yet be wrong; comparing indices that share drivers catches that.
+Answers: "do the indices computed for the same condition differ by more than
+they usually do?" A single index can look individually plausible yet be wrong;
+comparing indices that share drivers can draw attention to that.
 
 These indices are not identical (different reference conditions and body
-models), so we do *not* require them to be equal. We require only that their
-pairwise differences stay within a wide band — a divergence of many tens of
-degrees between mPET, PET and UTCI for the same condition signals that one of
-them was corrupted somewhere in the pipeline.
+models), so they are not required to be equal, and from 0.3 on a large
+difference **does not block**. The two levels below are
+not method requirements: no source says that mPET and PET, or the three
+indices, must lie within a given distance of each other, and a level that
+blocks would stop values that a backend computed correctly. What the levels
+were introduced for — a value computed with arguments in the wrong places —
+is caught directly by the recomputation check (``recompute.py``), which does
+not rely on a gap. The findings here are therefore warnings: they reach the
+report and ask the reader to look, and nothing more.
 """
 
 from __future__ import annotations
@@ -18,20 +23,23 @@ from collections.abc import Sequence
 from ..interfaces import ThermalIndex, ThermalResult
 from .sanity import Finding
 
-# Maximum tolerated spread between any two indices for the same condition
-# [degree C]. Wide: mPET/PET/UTCI legitimately differ, but not by ~40 degree C.
+# Spread between any two indices of one condition above which the gate warns
+# [degree C]. Wide: mPET, PET and UTCI legitimately differ, but rarely by this
+# much.
 _MAX_SPREAD = 25.0
 
-# Maximum tolerated |mPET - PET| gap [degree C]; derivation in the comment at
-# the check below. Introduced in 0.2.2.
-_MAX_MPET_PET_GAP = 8.0
+# |mPET - PET| above which the gate warns [degree C]. Up to 0.2.9 this level
+# blocked; from 0.3 on it only warns. How 8.0 was obtained is in the comment
+# at the check below.
+MPET_PET_GAP_WARNING = 8.0
 
 
 def check_cross_indicator(results: Sequence[ThermalResult]) -> list[Finding]:
-    """Return findings if same-condition indices diverge implausibly.
+    """Return warnings if same-condition indices differ unusually much.
 
     ``results`` are index values computed for *one* condition. With fewer than
-    two results there is nothing to cross-check, so the list is empty.
+    two results there is nothing to compare, so the list is empty. Every
+    finding is a warning; none blocks.
     """
     if len(results) < 2:
         return []
@@ -51,35 +59,39 @@ def check_cross_indicator(results: Sequence[ThermalResult]) -> list[Finding]:
                 message=(
                     f"Indices for one condition span {spread:g} degree C "
                     f"({coldest.value}={by_index[coldest]:g} .. "
-                    f"{hottest.value}={by_index[hottest]:g}), exceeding the "
-                    f"{_MAX_SPREAD:g} degree C tolerance; suspect a corrupted value."
+                    f"{hottest.value}={by_index[hottest]:g}), more than the "
+                    f"{_MAX_SPREAD:g} degree C the gate warns at. This does not block; "
+                    "check the inputs."
                 ),
-                severity="error",
+                severity="warning",
             )
         )
 
     # mPET and PET share the PET lineage and track closely. The 8 degree C
-    # error threshold is empirically calibrated for the subtropical envelope
-    # (Ta 22-38 degree C): within it, legitimate mPET-PET gaps stay well below
-    # the threshold, while an argument-order corruption of the mPET call pushes
-    # the gap well above it. Legal gaps grow toward cold conditions, so extending
-    # the framework beyond this envelope requires re-deriving the threshold.
-    # A gap below threshold is NOT evidence of correctness: on a synthetic
-    # matrix some corrupted values coincidentally land near PET.
+    # level was derived empirically on subtropical conditions (air temperature
+    # 22-38 degree C): there the gap between correctly computed values stayed
+    # below 6 degree C, while a value computed with wind speed and mean
+    # radiant temperature in each other's place usually differs by more.
+    # Correct gaps grow toward cold conditions (6.8 degree C at -5 degree C).
+    # That is one reason the level only warns: outside the conditions it was
+    # derived for, a correct pair of values can exceed it.
+    # A gap below the level is NOT evidence of correctness: a swapped value
+    # can land near PET (48 of 180 did in a test matrix). Such a value is
+    # caught by the recomputation check, which does not rely on a gap.
     if ThermalIndex.MPET in by_index and ThermalIndex.PET in by_index:
         gap = abs(by_index[ThermalIndex.MPET] - by_index[ThermalIndex.PET])
-        if gap > _MAX_MPET_PET_GAP:
+        if gap > MPET_PET_GAP_WARNING:
             findings.append(
                 Finding(
                     check="cross_indicator",
                     field="mPET_vs_PET",
                     message=(
                         f"mPET and PET differ by {gap:g} degree C for the same "
-                        f"condition, exceeding the {_MAX_MPET_PET_GAP:g} degree C "
-                        f"tolerance for their shared lineage; suspect a corrupted "
-                        f"value (e.g. argument-order misuse)."
+                        f"condition, more than the {MPET_PET_GAP_WARNING:g} degree C "
+                        "the gate warns at for their shared lineage. This does not "
+                        "block; check the inputs."
                     ),
-                    severity="error",
+                    severity="warning",
                 )
             )
 

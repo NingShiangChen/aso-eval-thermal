@@ -10,9 +10,9 @@ Resolution rules
 * ``get_backend(index)`` returns the *preferred* backend that supports ``index``.
   Preference order is ``_PREFERENCE`` (biometeo first).
 * ``get_backend(index, prefer="pythermalcomfort")`` forces a specific backend,
-  used for backend comparisons.
-* ``available_backends(index)`` lists every backend that supports ``index`` —
-  the data behind the "mPET is served by exactly one backend" table.
+  for example to compare the two.
+* ``available_backends(index)`` lists every backend that supports ``index``;
+  for mPET that is exactly one.
 """
 
 from __future__ import annotations

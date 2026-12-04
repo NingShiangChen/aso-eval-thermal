@@ -13,8 +13,8 @@ Feeding Tg directly into a thermal index as if it were Tmrt produces a
 range check. That failure mode is the reason this conversion is an explicit,
 declared step rather than an assumption.
 
-Formula (ISO 7726 globe-to-Tmrt conversion)
--------------------------------------------
+Formula (ISO 7726, forced-convection form)
+------------------------------------------
     h_forced  = 6.3 * v^0.6 / D^0.4
     h_natural = 1.4 * (|Tg - Ta| / D)^0.25
     h         = max(h_forced, h_natural)
@@ -23,14 +23,20 @@ Formula (ISO 7726 globe-to-Tmrt conversion)
 
 with Tg, Ta in degree C, v in m/s, D in m, eps dimensionless.
 
-The standard prescribes the **larger** of the natural- and forced-convection
-coefficients. Near-calm readings are common outdoors, and there the forced term
-alone under-estimates convection, so the choice is recorded in the result's ``method`` field.
+This module takes the **larger** of the natural- and forced-convection
+coefficients. That reading of ISO 7726 rests on journal papers that cite it,
+not on the text of the document itself, which was not at hand; one of them
+describes the larger-coefficient rule for moderate environments and the forced
+coefficient alone for environments of high thermal stress. The two readings
+differ only where the natural coefficient is the larger one. Outdoor campaigns
+routinely include near-calm points where the forced term alone under-estimates
+convection, so the choice is recorded in the result's ``method`` field.
 
 **Instrument parameters matter.** The standard globe is D = 0.15 m with a matt
 black surface (eps = 0.95). Smaller globes respond faster but amplify the
 convective correction. Always record the actual instrument's D and eps and pass
-them explicitly; the defaults are the ISO standard globe, not a universal truth.
+them explicitly. The ISO reference globe is not a universal truth, and since
+0.3 this module no longer falls back to it when the instrument is not stated.
 """
 
 from __future__ import annotations
@@ -61,7 +67,7 @@ class TmrtFromGlobe:
     v: float                     # air speed at the globe [m/s]
     diameter_m: float
     emissivity: float
-    # Which convection regime the standard's max() rule selected for this point.
+    # Which convection regime the larger-coefficient rule selected for this point.
     method: str = "ISO7726-forced"
 
 
@@ -70,10 +76,10 @@ def tmrt_from_globe(
     ta: float,
     v: float,
     *,
-    diameter_m: float = STANDARD_GLOBE_DIAMETER_M,
-    emissivity: float = STANDARD_GLOBE_EMISSIVITY,
+    diameter_m: float,
+    emissivity: float,
 ) -> TmrtFromGlobe:
-    """Convert a black-globe reading to Tmrt (ISO 7726 globe-to-Tmrt conversion).
+    """Convert a black-globe reading to Tmrt (ISO 7726, forced convection).
 
     Parameters
     ----------
@@ -86,8 +92,10 @@ def tmrt_from_globe(
         which is not necessarily the speed reported by a mast-mounted anemometer
         (see ``weather.prep`` wind-height handling).
     diameter_m, emissivity:
-        Physical properties of the globe actually used. Defaults are the ISO
-        standard globe; record and pass the real instrument values.
+        Physical properties of the globe actually used. Both are required:
+        the function has no default instrument (0.3). The values of the ISO
+        7726 reference globe are available as ``STANDARD_GLOBE_DIAMETER_M`` and
+        ``STANDARD_GLOBE_EMISSIVITY`` for a caller that assumes them explicitly.
 
     Raises
     ------
@@ -101,7 +109,7 @@ def tmrt_from_globe(
     if v < 0:
         raise GlobeConversionError(f"air speed must be >= 0 m/s, got {v}.")
 
-    # ISO 7726 takes the larger of the two convection coefficients.
+    # The larger of the two convection coefficients (see module docstring).
     h_forced = _FORCED_COEFF * v ** 0.6 / diameter_m ** 0.4
     h_natural = _NATURAL_COEFF * (abs(tg - ta) / diameter_m) ** 0.25
     h = max(h_forced, h_natural)

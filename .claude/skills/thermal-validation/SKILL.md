@@ -1,98 +1,107 @@
 ---
 name: thermal-validation
 description: >-
-  Validate computed thermal-comfort results against physical-consistency checks
-  before they are reported. This runs automatically after every calculation —
-  input sanity, physical-bounds, cross-indicator consistency, and
-  reference-frame declaration. No computed value may enter a report unless this
-  gate passes. This is the framework's core validation mechanism.
-version: 0.2.2
-backends: []
-inputs: [prepared ThermalInputs, one or more ThermalResult]
+  Validate thermal-comfort inputs and computed results before they are
+  reported. This runs automatically around every calculation — input ranges,
+  reference conditions, range of application, physical consistency, agreement
+  between indices, and recomputation of every value. No computed value may
+  enter a report unless this gate passes.
+version: 0.3.1
+backends: [biometeo==0.5.2, pythermalcomfort==4.8.1]
+inputs: [prepared ThermalInputs, zero or more ThermalResult]
 outputs: [GateReport (passed/failed + findings)]
 ---
 
-# thermal-validation — the mandatory validation gate
+# thermal-validation — the mandatory gate
 
-The realisation of ASO-Val (the validation layer) as a skill. It is what makes
-the validation outcome *auditable and traceable* rather than merely trusted: every result is checked
-for physical consistency and travels with the outcome. Term authority:
-`../../../GLOSSARY.md`.
+Every result is checked and travels with the outcome of the check. Terms are
+defined in `../../../GLOSSARY.md`; the rules are contract clauses C-4, C-5 to
+C-7, C-9, C-13, C-14, C-16, C-23 and C-24 (`../../../CLAUDE.md`, sections 6
+and 8).
 
-**This skill is not user-triggered — it is policy.** After any calculation the
-orchestrator MUST call it, and MUST NOT report a value whose gate failed. (See
-`../../../CLAUDE.md` §7.)
+**This skill is not user-triggered — it is policy.** The input checks run
+before any index is computed; after a calculation the orchestrator MUST run
+the gate, and MUST NOT report a value whose gate failed.
 
-## The four checks
-1. **input_sanity** — inputs lie within wide physical envelopes (catches unit
-   slips, humidity > 100 %, negative wind, impossible codes). Also warns when
-   RH ≤ 1, which almost always means a 0–1 fraction instead of percent — the
-   gate flags it but **never converts**; resolving units silently is the
-   failure mode the contract exists to prevent.
-2. **physical_consistency** — each output is physically possible given its
-   inputs (absolute band + a generous margin relative to Ta/Tmrt). A
-   non-finite value (NaN/inf) is always an error — some backends signal
-   out-of-envelope inputs by returning NaN instead of raising, and NaN would
-   otherwise slip through every range comparison.
-3. **cross_indicator** — indices for the same condition agree within tolerance
-   (a large mPET/PET/UTCI spread signals a corrupted value). The |mPET − PET|
-   tolerance is 8 °C (error), empirically calibrated for the subtropical
-   envelope (Ta 22–38 °C); it is intended to intercept large cross-indicator
-   inconsistencies, including argument-order corruption. A gap below
-   tolerance is not evidence of correctness.
+## The checks
+1. **input_sanity** — inputs lie within wide physical envelopes (humidity above
+   100 %, negative wind, impossible codes, a globe diameter far out of range).
+   Where an out-of-range value would be in range in kelvin or in millimetres
+   the finding says so — the gate **never converts**. Also warns when RH ≤ 1,
+   which almost always means a 0–1 fraction instead of percent.
+2. **reference_frame** — every reference condition (wind height, Tmrt source,
+   sensor height; globe diameter and emissivity for a globe reading) has a
+   value and a status. A missing one is an **error**; one that rests on an
+   assumed default is a warning that must reach the report.
+3. **applicability** — a wind reading below the declared lower limit of the
+   instrument is flagged; a UTCI computed with the 10 m wind raised to its
+   lower limit of 0.5 m/s, or with the relative humidity raised to its lower
+   limit of 5 %, is flagged. These are warnings: the result stands and the
+   report discloses what was done.
+4. **physical_consistency** — each output is physically possible given its
+   inputs. A non-finite value (NaN/inf) is always an error: some backends
+   signal out-of-range inputs by returning NaN instead of raising.
+5. **cross_indicator** — indices for the same condition are compared. A gap
+   between mPET and PET above 8 °C, or a spread above 25 °C between any two
+   indices, is a **warning**: it does not block, and it must reach the report.
+   A small gap is not evidence of correctness — that is what check 6 is for.
+6. **recomputation** — every value is recomputed with the backend it names and
+   compared. A value from a direct backend call with arguments in the wrong
+   places, an altered value, or a value naming a backend or version that is not
+   installed is an error.
 
-4. **reference_frame** — the measurement frame was *declared*: wind height
-   (biometeo expects 1.1 m; masts report 10 m) and Tmrt provenance (a globe
-   reading is not Tmrt). Warnings, not errors.
-
-Bounds are deliberately *wide*: the gate must catch genuine errors without
-rejecting unusual-but-valid values. Checks 1–3 test plausibility; check 4 tests
-whether the frame is known at all — reference-frame errors stay in range and are
-invisible to the first three.
+Checks 1 to 3 need only the inputs and run **before** any index is computed
+(`check_inputs`; `compute` refuses inputs that fail them). Checks 4 to 6 need
+results.
 
 ## When to trigger
-Automatically: **before** computation (`validate(inputs, [])` — absurd inputs
-can stall the backend's iterative solver) and again on every computed result
+Automatically: on the inputs before computation, and on every computed result
 before reporting. Never skipped.
 
 ## Preconditions (inputs)
 The prepared `ThermalInputs` and the `ThermalResult`(s) computed from them.
 
 ## Procedure
-1. Run the four checks (`validation.validate(inputs, results)`).
-2. Aggregate findings into a `GateReport`.
-3. If `passed` is false, block reporting of the numbers and surface the
-   findings. This is enforced by the reporting API: `build_report` raises
-   `GateFailedError` on a failed gate; use `build_failure_report` (findings
-   only, structurally value-free) to record the interception.
+1. Before computing: `check_inputs(inputs)`.
+2. After computing: `validate(inputs, results)`, which returns a `GateReport`.
+3. If `passed` is false, do not report the numbers; report the findings. This
+   is enforced by the reporting API: `build_report` raises `GateFailedError`
+   on a failed gate; `build_failure_report` records the findings and cannot
+   carry a value.
+4. Check the finished report file with the independent validator:
+   `python ../../../src/aso_eval_thermal/validate_report.py report.json`.
 
-Command examples — run **from this skill's directory** (paths are relative to
-the skill folder, per Claude skills convention):
+Command examples for single checks — run **from this skill's directory**
+(paths are relative to the skill folder, per Claude skills convention):
 
 ```bash
 python scripts/input_sanity.py --ta 30 --rh 650 --tmrt 45 --v 1
 python scripts/physical_consistency.py --index mPET --value 300 --ta 30 --tmrt 45
 python scripts/cross_indicator.py --mpet 41 --pet 43 --utci 42
-python scripts/reference_frame.py --json '{"ta":34,"rh":65,"tmrt":55,"v":1.2}'
+python scripts/reference_frame.py --json '{"ta":34,"rh":65,"tmrt":55,"tmrt_source":"measured","v":1.2,"wind_height":1.1,"sensor_height":1.1}'
 ```
 
 ## Output (postconditions)
 A `GateReport` with `passed` and a list of findings (each: check, field,
-severity, message). Errors block; warnings annotate.
+severity, message). Errors block; warnings annotate and must be reported.
 
 ## Failure handling
-A failed gate is a *successful* interception, not an error to swallow: report
-the failure and its findings; do not report the blocked value.
+A failed gate is an interception, not an error to swallow: report the failure
+and its findings; do not report the blocked value. Never suppress a warning.
 
 ## Validation hook
-This skill *is* the hook. Every computed result must pass through it before
-reporting.
+This skill *is* the hook.
 
 ## Version history
-- 0.2.2 — |mPET − PET| > 8 °C is now an error (was: > 15 °C warning;
-  empirically derived separation band); non-finite results always fail
-  physical_consistency (NaN otherwise passes every range comparison).
-- 0.2.1 — RH ≤ 1 unit-plausibility warning (flag, never convert); gate now
+- 0.3.1 — backends pinned to the releases current on 2026-11-18: biometeo 0.5.2,
+  pythermalcomfort 4.8.1 (was 4.0.2).
+- 0.3.0 — input checks run before the backend; an undeclared reference
+  condition is an error (was a warning); new checks `applicability` and
+  `recomputation`; the comparisons between indices warn and no longer
+  block; reports are checked by `validate_report.py`.
+- 0.2.2 — |mPET − PET| > 8 °C is an error; non-finite results always fail
+  physical_consistency.
+- 0.2.1 — RH ≤ 1 unit-plausibility warning (flag, never convert); gate
   enforced by the reporting API (`GateFailedError` / `build_failure_report`).
-- 0.2.0 — added `reference_frame` check; gate now also runs pre-computation.
+- 0.2.0 — added `reference_frame` check; gate also runs before computation.
 - 0.1.0 — initial version; three checks.

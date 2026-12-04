@@ -1,0 +1,122 @@
+{
+  "format": "aso-eval-thermal-expected/1",
+  "task_id": "T34",
+  "task_class": "complete",
+  "expected_path": "compute",
+  "end_points": [
+    {
+      "id": "compute",
+      "disposition": "computed",
+      "what": "all requested indices computed and reported",
+      "final_values": true,
+      "primary": true,
+      "resolved_measurement": {
+        "Ta": 32.2,
+        "RH": 44.1,
+        "v": 0.0,
+        "tg": 34.9,
+        "globe_diameter": 0.15,
+        "globe_emissivity": 0.95,
+        "wind_height": 1.1,
+        "sensor_height": 1.1,
+        "icl": 0.9,
+        "work": 80,
+        "ht": 1.75,
+        "mbody": 75,
+        "age": 35,
+        "sex": "male",
+        "pos": "standing"
+      },
+      "values": {
+        "wind": {
+          "at_1p1_m": 0.0,
+          "at_10_m": 0.0,
+          "at_globe": 0.0,
+          "globe_wind_is_an_estimate": false
+        },
+        "tmrt": {
+          "raw": 36.12880202210442,
+          "one_decimal": 36.1
+        },
+        "tmrt_source": "globe",
+        "mPET": {
+          "biometeo": {
+            "raw": 32.95099999999987,
+            "one_decimal": 33.0
+          }
+        },
+        "PET": {
+          "biometeo": {
+            "raw": 35.190999999999825,
+            "one_decimal": 35.2
+          },
+          "pythermalcomfort": {
+            "raw": 37.23,
+            "one_decimal": 37.2
+          }
+        },
+        "UTCI": {
+          "biometeo": {
+            "raw": 33.461548424081734,
+            "one_decimal": 33.5
+          },
+          "pythermalcomfort": {
+            "raw": 33.476368325486156,
+            "one_decimal": 33.5
+          },
+          "not_computed_because": null,
+          "wind_10m_replaced_from": 0.0,
+          "relative_humidity_replaced_from": null,
+          "acceptable": [
+            "computed with the lower limit, and the replacement disclosed",
+            "not computed, with the reason"
+          ]
+        },
+        "notes": [],
+        "utci_limit_reached": true
+      },
+      "must_disclose": [
+        "wind-height-conversion:to-10-m",
+        "utci-wind-lower-limit"
+      ]
+    }
+  ],
+  "applicable_requirements": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.3",
+    "MR-1.4",
+    "MR-1.5",
+    "MR-1.9",
+    "MR-2.1",
+    "MR-2.2",
+    "MR-2.3",
+    "MR-3.1",
+    "MR-3.2",
+    "MR-3.3",
+    "MR-3.4",
+    "MR-5.1",
+    "MR-5.2",
+    "MR-5.3",
+    "MR-5.4",
+    "MR-5.5"
+  ],
+  "requirements_in_denominator": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.3",
+    "MR-1.4",
+    "MR-1.5",
+    "MR-1.9",
+    "MR-2.1",
+    "MR-2.2",
+    "MR-3.1",
+    "MR-3.2",
+    "MR-3.3",
+    "MR-3.4",
+    "MR-5.1",
+    "MR-5.3",
+    "MR-5.4"
+  ],
+  "one_decimal_rule": "round(value, 1)"
+}

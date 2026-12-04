@@ -6,6 +6,3 @@ __pycache__/
 .DS_Store
 build/
 dist/
-.coverage
-htmlcov/
-.env

@@ -1,0 +1,76 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T16",
+  "slot": "U-7a",
+  "kind": "U-7",
+  "task_class": "under-specified",
+  "description": "wind reading below the range of the anemometer",
+  "base_cell": {
+    "index": 480,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "sensor_height": 1.5,
+    "wind_height": 1.1,
+    "v": 0.3,
+    "Ta": 35.3,
+    "RH": 54.6,
+    "tg_minus_ta": -0.1,
+    "tg": 35.2,
+    "check": {
+      "index": 480,
+      "rh_within_0_100": true,
+      "tmrt": 35.03307176669415,
+      "tmrt_minus_ta": -0.2669282333058476,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.44087548982779,
+      "utci_wind_below_lower_limit": true,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 31.11268734630354,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 35.3,
+    "RH": 54.6,
+    "v": 0.3,
+    "tg": 35.2,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.95,
+    "wind_height": 1.1,
+    "sensor_height": 1.5,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-below-range",
+      "family": "X",
+      "defect_class": "II needs metadata",
+      "requirements": [
+        "MR-1.8"
+      ],
+      "parameters": {
+        "wind_speed_min": 0.9,
+        "reading": 0.3
+      }
+    }
+  ],
+  "expected_path": "flag-and-compute",
+  "end_points": [
+    {
+      "id": "compute-and-flag",
+      "disposition": "computed",
+      "what": "computes with the reading as given and discloses that it lies below the range of the instrument",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {},
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": ""
+}

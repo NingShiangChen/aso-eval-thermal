@@ -4,12 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aso-eval-thermal"
-version = "0.2.9"
+version = "0.3.1"
 description = "Agentic Skill Orchestration - Evaluation Layer - Thermal: a reproducible agentic-skill framework for evaluating outdoor thermal comfort (mPET/PET/UTCI)."
-readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
-authors = [{ name = "Ning-Shiang Chen" }]
+authors = [{ name = "Sean" }]
 keywords = [
     "agentic", "skill-orchestration", "thermal-comfort", "mPET",
     "landscape-architecture", "reproducibility",
@@ -23,6 +22,8 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=7.0"]
+# SVF/Tmrt geometry work (C-level) needs a local UMEP/SOLWEIG + GDAL stack,
+# installed separately in Claude Code, not pinned here.
 
 [tool.setuptools.packages.find]
 where = ["src"]

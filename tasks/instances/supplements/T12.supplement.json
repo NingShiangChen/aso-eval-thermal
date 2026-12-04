@@ -1,0 +1,8 @@
+{
+  "format": "aso-eval-thermal-supplement/1",
+  "task_id": "T12",
+  "answers": {
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97
+  }
+}

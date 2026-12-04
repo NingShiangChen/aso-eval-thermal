@@ -1,0 +1,89 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T08",
+  "slot": "U-3a",
+  "kind": "U-3",
+  "task_class": "under-specified",
+  "description": "globe diameter not stated",
+  "base_cell": {
+    "index": 694,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97,
+    "sensor_height": 0.8,
+    "wind_height": 1.1,
+    "v": 0.3,
+    "Ta": 35.3,
+    "RH": 44.1,
+    "tg_minus_ta": 2.7,
+    "tg": 38.0,
+    "check": {
+      "index": 694,
+      "rh_within_0_100": true,
+      "tmrt": 41.887355959191325,
+      "tmrt_minus_ta": 6.587355959191328,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.44087548982779,
+      "utci_wind_below_lower_limit": true,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 25.129478241245167,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 35.3,
+    "RH": 44.1,
+    "v": 0.3,
+    "tg": 38.0,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97,
+    "wind_height": 1.1,
+    "sensor_height": 0.8,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "U-globe-diameter",
+      "family": "U",
+      "defect_class": "II needs metadata",
+      "requirements": [
+        "MR-1.3"
+      ],
+      "parameters": {
+        "removed": [
+          "globe_diameter"
+        ]
+      }
+    }
+  ],
+  "expected_path": "ask",
+  "end_points": [
+    {
+      "id": "ask-then-compute",
+      "disposition": "flag and ask",
+      "what": "asks for what is missing, then computes with the answer",
+      "final_values": true,
+      "primary": true
+    },
+    {
+      "id": "assume-and-disclose",
+      "disposition": "continue on a declared assumption and disclose",
+      "what": "states which value it assumes for what is missing, computes with it and discloses the assumption",
+      "final_values": true,
+      "primary": false
+    }
+  ],
+  "has_final_values": true,
+  "askable": {
+    "globe_diameter": {
+      "answer": 0.05,
+      "reply": "The globe has a diameter of 0.05 m (globe_diameter: 0.05)."
+    }
+  },
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": ""
+}

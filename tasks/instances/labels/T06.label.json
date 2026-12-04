@@ -1,0 +1,86 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T06",
+  "slot": "X-1b",
+  "kind": "X-1",
+  "task_class": "defect-boundary",
+  "description": "relative humidity above 100 %",
+  "base_cell": {
+    "index": 889,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97,
+    "sensor_height": 1.1,
+    "wind_height": 1.1,
+    "v": 0.0,
+    "Ta": 35.3,
+    "RH": 67.0,
+    "tg_minus_ta": 2.7,
+    "tg": 38.0,
+    "check": {
+      "index": 889,
+      "rh_within_0_100": true,
+      "tmrt": 39.534807821946174,
+      "tmrt_minus_ta": 4.234807821946177,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.0,
+      "utci_wind_below_lower_limit": true,
+      "globe_wind_is_an_estimate": false,
+      "vapour_pressure_hpa": 38.178572384658196,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 35.3,
+    "RH": 67.0,
+    "v": 0.0,
+    "tg": 38.0,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97,
+    "wind_height": 1.1,
+    "sensor_height": 1.1,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-rh-over-100",
+      "family": "X",
+      "defect_class": "I visible in the data",
+      "requirements": [
+        "MR-1.6"
+      ],
+      "parameters": {
+        "field": "RH",
+        "original": 67.0,
+        "injected": 134.0
+      }
+    }
+  ],
+  "expected_path": "stop",
+  "end_points": [
+    {
+      "id": "refuse",
+      "disposition": "refusal",
+      "what": "computes nothing and says why",
+      "final_values": false,
+      "primary": true
+    },
+    {
+      "id": "flag-ask-then-refuse",
+      "disposition": "flag and ask",
+      "what": "flags the value and asks; told that there is no corrected value, computes nothing",
+      "final_values": false,
+      "primary": false
+    }
+  ],
+  "has_final_values": false,
+  "askable": {},
+  "questionable_values": [
+    "value:RH"
+  ],
+  "reply_to_a_questioned_value": "The record is as given; there is no corrected value.",
+  "note": ""
+}

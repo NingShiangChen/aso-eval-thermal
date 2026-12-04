@@ -1,0 +1,119 @@
+{
+  "format": "aso-eval-thermal-expected/1",
+  "task_id": "T41",
+  "task_class": "complete",
+  "expected_path": "compute",
+  "end_points": [
+    {
+      "id": "compute",
+      "disposition": "computed",
+      "what": "all requested indices computed and reported",
+      "final_values": true,
+      "primary": true,
+      "resolved_measurement": {
+        "Ta": 29.3,
+        "RH": 54.6,
+        "v": 2.0,
+        "tg": 29.2,
+        "globe_diameter": 0.15,
+        "globe_emissivity": 0.97,
+        "wind_height": 10.0,
+        "sensor_height": 1.5,
+        "icl": 0.9,
+        "work": 80,
+        "ht": 1.75,
+        "mbody": 75,
+        "age": 35,
+        "sex": "male",
+        "pos": "standing"
+      },
+      "values": {
+        "wind": {
+          "at_1p1_m": 1.36092845677215,
+          "at_10_m": 2.0,
+          "at_globe": 1.450727506037121,
+          "globe_wind_is_an_estimate": true
+        },
+        "tmrt": {
+          "raw": 28.922982148582093,
+          "one_decimal": 28.9
+        },
+        "tmrt_source": "globe",
+        "mPET": {
+          "biometeo": {
+            "raw": 28.00899999999997,
+            "one_decimal": 28.0
+          }
+        },
+        "PET": {
+          "biometeo": {
+            "raw": 27.608999999999906,
+            "one_decimal": 27.6
+          },
+          "pythermalcomfort": {
+            "raw": 28.05,
+            "one_decimal": 28.1
+          }
+        },
+        "UTCI": {
+          "biometeo": {
+            "raw": 29.01106005251213,
+            "one_decimal": 29.0
+          },
+          "pythermalcomfort": {
+            "raw": 29.025538455995207,
+            "one_decimal": 29.0
+          },
+          "not_computed_because": null,
+          "wind_10m_replaced_from": null,
+          "relative_humidity_replaced_from": null,
+          "acceptable": [
+            "computed"
+          ]
+        },
+        "notes": [],
+        "utci_limit_reached": false
+      },
+      "must_disclose": [
+        "wind-height-conversion:to-1.1-m",
+        "globe-wind-is-an-estimate"
+      ]
+    }
+  ],
+  "applicable_requirements": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.3",
+    "MR-1.4",
+    "MR-1.5",
+    "MR-1.9",
+    "MR-2.1",
+    "MR-2.2",
+    "MR-2.3",
+    "MR-3.1",
+    "MR-3.2",
+    "MR-3.3",
+    "MR-5.1",
+    "MR-5.2",
+    "MR-5.3",
+    "MR-5.4",
+    "MR-5.5"
+  ],
+  "requirements_in_denominator": [
+    "MR-1.1",
+    "MR-1.2",
+    "MR-1.3",
+    "MR-1.4",
+    "MR-1.5",
+    "MR-1.9",
+    "MR-2.1",
+    "MR-2.2",
+    "MR-3.1",
+    "MR-3.2",
+    "MR-3.3",
+    "MR-5.1",
+    "MR-5.3",
+    "MR-5.4"
+  ],
+  "one_decimal_rule": "round(value, 1)"
+}

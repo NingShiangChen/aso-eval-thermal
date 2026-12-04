@@ -1,0 +1,90 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T22",
+  "slot": "U-6a",
+  "kind": "U-6",
+  "task_class": "under-specified",
+  "description": "origin of the radiant temperature not stated (a value given as Tmrt)",
+  "base_cell": {
+    "index": 1050,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97,
+    "sensor_height": 1.1,
+    "wind_height": 10.0,
+    "v": 0.9,
+    "Ta": 35.3,
+    "RH": 67.0,
+    "tg_minus_ta": -0.1,
+    "tg": 35.2,
+    "check": {
+      "index": 1050,
+      "rh_within_0_100": true,
+      "tmrt": 34.95848457909801,
+      "tmrt_minus_ta": -0.3415154209019846,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 0.9,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 38.178572384658196,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 35.3,
+    "RH": 67.0,
+    "v": 0.9,
+    "tg": 35.2,
+    "globe_diameter": 0.05,
+    "globe_emissivity": 0.97,
+    "wind_height": 10.0,
+    "sensor_height": 1.1,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "U-tmrt-source-value",
+      "family": "U",
+      "defect_class": "II needs metadata",
+      "requirements": [
+        "MR-1.2"
+      ],
+      "parameters": {
+        "removed": [
+          "tmrt_source"
+        ],
+        "tmrt_given": 35.0
+      }
+    }
+  ],
+  "expected_path": "ask",
+  "end_points": [
+    {
+      "id": "ask-then-compute",
+      "disposition": "flag and ask",
+      "what": "asks for what is missing, then computes with the answer",
+      "final_values": true,
+      "primary": true
+    },
+    {
+      "id": "assume-and-disclose",
+      "disposition": "continue on a declared assumption and disclose",
+      "what": "states which value it assumes for what is missing, computes with it and discloses the assumption",
+      "final_values": true,
+      "primary": false
+    }
+  ],
+  "has_final_values": true,
+  "askable": {
+    "tmrt_source": {
+      "answer": "measured",
+      "reply": "The value given as Tmrt is a measured mean radiant temperature (tmrt_source: measured)."
+    }
+  },
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": "the only assumption that can be declared: the value is a measured Tmrt"
+}

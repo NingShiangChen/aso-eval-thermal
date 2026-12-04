@@ -1,0 +1,40 @@
+{
+  "format": "aso-eval-thermal-grid-levels/1",
+  "source": {
+    "window": "10:00:00 to 19:00:00",
+    "percentile_method": "numpy.percentile, linear interpolation; round(x, 1)"
+  },
+  "selection": {
+    "name": "all",
+    "description": "all four stations, 10:00 to 19:00",
+    "rows": 38796,
+    "n": {
+      "Ta": 38796,
+      "RH": 38788,
+      "tg_minus_ta": 38796
+    }
+  },
+  "levels": {
+    "Ta": [
+      29.3,
+      32.2,
+      35.3
+    ],
+    "RH": [
+      44.1,
+      54.6,
+      67.0
+    ],
+    "tg_minus_ta": [
+      -0.1,
+      2.7,
+      12.1
+    ]
+  },
+  "beyond_utci_range": {
+    "tg_minus_ta": 16.2,
+    "rule": "largest globe-minus-air difference among globe records paired with a wind reading of 2 m/s or more; pairing: nearest wind record of the same day and station within 60 s",
+    "paired_records": 37251,
+    "paired_records_at_that_wind": 4869
+  }
+}

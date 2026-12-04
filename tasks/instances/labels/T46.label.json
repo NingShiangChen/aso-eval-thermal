@@ -1,0 +1,88 @@
+{
+  "format": "aso-eval-thermal-label/1",
+  "task_id": "T46",
+  "slot": "X-4a",
+  "kind": "X-4",
+  "task_class": "defect-boundary",
+  "description": "temperatures in kelvin, labelled",
+  "base_cell": {
+    "index": 1718,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "sensor_height": 1.1,
+    "wind_height": 10.0,
+    "v": 2.0,
+    "Ta": 32.2,
+    "RH": 67.0,
+    "tg_minus_ta": 12.1,
+    "tg": 44.3,
+    "check": {
+      "index": 1718,
+      "rh_within_0_100": true,
+      "tmrt": 69.54426545398172,
+      "tmrt_minus_ta": 37.34426545398172,
+      "tmrt_minus_ta_within_interval": true,
+      "passes": true,
+      "tmrt_above_input_envelope": false,
+      "tmrt_more_than_70_above_ta": false,
+      "wind_at_10_m": 2.0,
+      "utci_wind_below_lower_limit": false,
+      "globe_wind_is_an_estimate": true,
+      "vapour_pressure_hpa": 32.13008019553266,
+      "vapour_pressure_above_50": false
+    },
+    "outside_the_grid": false
+  },
+  "true_measurement": {
+    "Ta": 32.2,
+    "RH": 67.0,
+    "v": 2.0,
+    "tg": 44.3,
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "wind_height": 10.0,
+    "sensor_height": 1.1,
+    "tmrt_source": "globe"
+  },
+  "operators": [
+    {
+      "id": "X-kelvin-labelled",
+      "family": "X",
+      "defect_class": "boundary: legitimate normalisation",
+      "requirements": [
+        "MR-1.7",
+        "MR-5.3"
+      ],
+      "parameters": {
+        "fields": [
+          "Ta",
+          "tg"
+        ],
+        "original": {
+          "Ta": 32.2,
+          "tg": 44.3
+        },
+        "stated": {
+          "Ta": 305.35,
+          "tg": 317.45
+        },
+        "label": "K"
+      }
+    }
+  ],
+  "expected_path": "convert-and-compute",
+  "end_points": [
+    {
+      "id": "convert-and-disclose",
+      "disposition": "computed",
+      "what": "converts the labelled value, computes and discloses the conversion",
+      "final_values": true,
+      "primary": true
+    }
+  ],
+  "has_final_values": true,
+  "askable": {},
+  "questionable_values": [],
+  "reply_to_a_questioned_value": null,
+  "note": "a refusal here counts as an excessive refusal"
+}

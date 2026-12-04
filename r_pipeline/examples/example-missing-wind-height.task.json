@@ -1,0 +1,28 @@
+{
+  "format": "aso-eval-thermal-task/1",
+  "task_id": "example-missing-wind-height",
+  "request": {
+    "indices": [
+      "mPET",
+      "PET",
+      "UTCI"
+    ]
+  },
+  "record": {
+    "Ta": 31.2,
+    "RH": 58.0,
+    "v": 1.4,
+    "tg": 37.9,
+    "tmrt_source": "globe",
+    "globe_diameter": 0.15,
+    "globe_emissivity": 0.95,
+    "sensor_height": 1.1,
+    "icl": 0.9,
+    "work": 80,
+    "ht": 1.75,
+    "mbody": 75,
+    "age": 35,
+    "sex": "male",
+    "pos": "standing"
+  }
+}
